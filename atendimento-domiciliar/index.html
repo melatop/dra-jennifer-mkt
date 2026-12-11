@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atendimento domiciliar · Dra. Jennifer Aragão · Medicina Felina</title>
+<meta name="description" content="Agende um atendimento veterinário domiciliar com a Dra. Jennifer Aragão, médica veterinária de felinos em Belo Horizonte e região.">
+<style>
+  :root{
+    --mauve:#87495E; --mauve-dark:#6D2E46; --teal:#5897A0; --teal-dark:#3F7780;
+    --pink:#D1899D; --ink:#2D2D2D; --muted:#6B6468; --line:#E8DCE1;
+    --tint-pink:#FAEEF3; --tint-teal:#F0F8F9; --bg:#FCF9FA; --white:#fff;
+    --danger:#B3261E; --radius:14px;
+    --serif: Cambria, Caladea, "Iowan Old Style", Georgia, serif;
+    --sans: Calibri, Carlito, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg)}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.2;margin:0}
+  a{color:var(--mauve)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  header.hero{background:linear-gradient(180deg,var(--white) 0%,var(--tint-pink) 100%);padding:28px 0 56px;border-bottom:1px solid var(--line)}
+  .logo{display:block;width:200px;height:200px;border-radius:50%;margin:0 auto 28px;box-shadow:0 8px 24px rgba(88,151,160,.28)}
+  .hero h1{font-size:clamp(30px,5vw,44px);color:var(--mauve-dark);text-align:center}
+  .hero p.lead{max-width:620px;margin:16px auto 0;text-align:center;color:var(--muted);font-size:19px}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0 0;padding:0;list-style:none}
+  .perks li{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;text-align:center}
+  .perks svg{width:34px;height:34px;color:var(--teal);margin-bottom:6px}
+  .perks strong{display:block;font-family:var(--serif);color:var(--mauve-dark);font-size:18px}
+  .perks span{color:var(--muted);font-size:15px}
+  .cta{display:inline-block;margin:32px auto 0;background:var(--mauve);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.2px}
+  .cta:hover{background:var(--mauve-dark)}
+  .center{text-align:center}
+
+  /* ---------- Form ---------- */
+  main{padding:44px 0 64px}
+  .intro{text-align:center;margin-bottom:28px}
+  .intro h2{font-size:30px;color:var(--mauve-dark)}
+  .intro p{color:var(--muted);margin:8px 0 0}
+  fieldset{border:1px solid var(--line);background:var(--white);border-radius:var(--radius);padding:24px 22px 8px;margin:0 0 20px}
+  legend{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--teal-dark);padding:0 8px;margin-left:-8px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0 16px}
+  .c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
+  .field{margin-bottom:18px}
+  label.lbl,.lbl{display:block;font-weight:700;margin-bottom:6px;font-size:16px}
+  .req{color:var(--mauve)}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+  .hint.below{margin-top:6px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea,.date-btn{
+    width:100%;font:inherit;color:var(--ink);background:var(--white);border:1.5px solid #D9CDD2;border-radius:10px;padding:11px 13px;outline:none;transition:border-color .15s, box-shadow .15s}
+  textarea{min-height:120px;resize:vertical}
+  input:focus,select:focus,textarea:focus,.date-btn:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(88,151,160,.18)}
+  .invalid input,.invalid select,.invalid textarea,.invalid .date-btn,.invalid .photo-drop,.invalid .choices{border-color:var(--danger)!important}
+  .err{display:none;color:var(--danger);font-size:14px;margin-top:5px}
+  .invalid .err{display:block}
+  .inline{display:flex;gap:10px}
+  .inline > *{flex:1}
+  .inline select{flex:0 0 130px}
+
+  /* choice pills (radio/checkbox) */
+  .choices{display:flex;flex-wrap:wrap;gap:8px;border:1.5px solid transparent;border-radius:12px}
+  .choice{position:relative}
+  .choice input{position:absolute;opacity:0;pointer-events:none}
+  .choice span{display:inline-block;padding:9px 15px;border:1.5px solid #D9CDD2;border-radius:999px;background:var(--white);cursor:pointer;user-select:none;font-size:16px;transition:all .12s}
+  .choice input:checked + span{background:var(--tint-teal);border-color:var(--teal);color:var(--teal-dark);font-weight:700}
+  .choice input:focus-visible + span{box-shadow:0 0 0 3px rgba(88,151,160,.25)}
+  .reveal{display:none;margin-top:10px}
+  .reveal.show{display:block}
+
+  /* tipo + pacientes */
+  .ret-only{display:none}
+  form.is-retorno .ret-only{display:block}
+  form.is-retorno .full-only{display:none}
+  form.is-retorno .pet .f-nome{grid-column:span 6}
+  .pet + .pet{border-top:1px dashed #DCCBD2;margin-top:6px;padding-top:20px}
+  .pet-head{display:none;justify-content:space-between;align-items:center;margin-bottom:14px}
+  #pets.multi .pet-head{display:flex}
+  .pet-head h3{font-size:19px;color:var(--mauve-dark)}
+  .pet-remove{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+  .pet-remove:hover{color:var(--danger)}
+  .add-pet{font:inherit;font-weight:700;color:var(--teal-dark);background:var(--tint-teal);border:1.5px dashed var(--teal);border-radius:12px;width:100%;padding:12px;cursor:pointer;margin:2px 0 18px}
+  .add-pet:hover{background:#E3F1F3}
+  .add-pet:disabled{opacity:.5;cursor:default}
+  .pet:not(.is-gato) .only-cat{display:none}
+
+  /* photo */
+  .photo-drop{display:flex;align-items:center;gap:18px;border:1.5px dashed #CDBBC3;border-radius:var(--radius);padding:16px;cursor:pointer;background:var(--bg)}
+  .photo-drop:hover{border-color:var(--mauve)}
+  .photo-thumb{flex:0 0 96px;height:96px;border-radius:50%;background:var(--tint-pink) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--pink)}
+  .photo-thumb svg{width:40px;height:40px}
+  .photo-thumb.has img,.photo-thumb.has svg{display:none}
+  .photo-text strong{display:block;color:var(--mauve-dark)}
+  .photo-text span{color:var(--muted);font-size:14px}
+  #foto{display:none}
+
+  /* date picker */
+  .date-wrap{position:relative}
+  .date-btn{display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer}
+  .date-btn .ph{color:#9A8F94}
+  .date-btn svg{width:20px;height:20px;color:var(--teal)}
+  .cal{display:none;position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:310px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px rgba(45,45,45,.14);padding:14px}
+  .cal.open{display:block}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .cal-head strong{font-family:var(--serif);color:var(--mauve-dark);text-transform:capitalize}
+  .cal-nav{background:none;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;color:var(--mauve);font-size:20px}
+  .cal-nav:hover:not(:disabled){background:var(--tint-pink)}
+  .cal-nav:disabled{opacity:.25;cursor:default}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+  .cal-grid .dow{font-size:12px;color:var(--muted);font-weight:700;padding:4px 0}
+  .day{border:0;background:none;height:36px;border-radius:9px;cursor:pointer;font:inherit;font-size:15px;color:var(--ink)}
+  .day:hover:not(:disabled){background:var(--tint-teal)}
+  .day:disabled{color:#C9C0C4;cursor:not-allowed;text-decoration:line-through;text-decoration-color:#E3D9DD}
+  .day.sel{background:var(--teal);color:#fff;font-weight:700}
+  .day.other{background:var(--tint-pink);color:var(--mauve-dark)}
+  .cal-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px}
+  .cal-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+  .cal-status{font-size:13px;color:var(--muted);margin-top:6px}
+
+  /* consent + submit */
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--muted)}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--mauve)}
+  .submit-row{text-align:center;margin-top:10px}
+  button.submit{font:inherit;font-weight:700;font-size:18px;background:var(--mauve);color:#fff;border:0;border-radius:999px;padding:15px 38px;cursor:pointer;min-width:260px}
+  button.submit:hover{background:var(--mauve-dark)}
+  button.submit:disabled{opacity:.6;cursor:wait}
+  .form-msg{margin-top:12px;color:var(--danger);font-size:15px;min-height:1em}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  /* success */
+  #sucesso{display:none;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:44px 24px}
+  #sucesso h2{color:var(--mauve-dark);font-size:30px;margin:14px 0 10px}
+  #sucesso p{color:var(--muted);max-width:520px;margin:0 auto 10px}
+  #sucesso .check{width:64px;height:64px;border-radius:50%;background:var(--tint-teal);color:var(--teal);display:inline-flex;align-items:center;justify-content:center}
+
+  footer{background:var(--mauve-dark);color:#F3E6EB;padding:28px 0;text-align:center;font-size:15px}
+  footer a{color:#fff;font-weight:700;text-decoration:none}
+  .demo-banner{display:none;background:#FFF4D6;color:#6A4D00;text-align:center;font-size:14px;padding:6px}
+
+  @media (max-width:640px){
+    body{font-size:16px}
+    .perks{grid-template-columns:1fr}
+    .c4,.c3,.c2{grid-column:span 6}
+    fieldset{padding:20px 16px 4px}
+    .cal{width:100%;min-width:280px}
+    button.submit{width:100%;min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="demo-banner" id="demoBanner">Modo demonstração: o envio ainda não está conectado (os dados não saem do navegador).</div>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo-jennifer-aragao.png" alt="Jennifer Aragão · Médica Veterinária">
+    <h1>Atendimento veterinário em casa</h1>
+    <p class="lead">Consulta no conforto do lar, sem caixa de transporte, sem trânsito e sem a sala de espera. Para o seu pet, menos estresse; para você, mais praticidade.</p>
+    <ul class="perks">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+        <strong>No ambiente dele</strong><span>O animal é examinado onde se sente seguro.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <strong>Sem deslocamento</strong><span>Você não precisa sair de casa.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>
+        <strong>Manejo cuidadoso</strong><span>Atendimento com foco em bem-estar felino.</span>
+      </li>
+    </ul>
+    <div class="center"><a class="cta" href="#agendar">Solicitar atendimento</a></div>
+  </div>
+</header>
+
+<main id="agendar">
+  <div class="wrap">
+    <div class="intro" id="formIntro">
+      <h2>Solicite seu atendimento</h2>
+      <p>Preencha os dados abaixo. A Dra. Jennifer confirma o dia e o horário pelo WhatsApp.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <!-- honeypot anti-spam -->
+      <div class="hp" aria-hidden="true"><label>Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <!-- ======== TIPO ======== -->
+      <fieldset>
+        <legend>Tipo de atendimento</legend>
+        <div class="field" data-group="tipo">
+          <div class="choices">
+            <label class="choice"><input type="radio" name="tipo" value="primeira" checked><span>Primeira consulta</span></label>
+            <label class="choice"><input type="radio" name="tipo" value="retorno"><span>Já sou cliente</span></label>
+          </div>
+          <span class="hint below ret-only">Se você já é cliente, basta informar o nome do animal e os seus dados. Localizamos o cadastro pelo CPF.</span>
+        </div>
+      </fieldset>
+
+      <!-- ======== PACIENTES ======== -->
+      <fieldset>
+        <legend id="petsLegend">O paciente</legend>
+        <div id="pets"></div>
+        <button type="button" class="add-pet" id="addPet">+ Adicionar outro animal</button>
+      </fieldset>
+
+      <!-- ======== TUTOR ======== -->
+      <fieldset>
+        <legend>Tutor(a)</legend>
+        <div class="grid">
+          <div class="field c6">
+            <label class="lbl" for="tutor_nome">Nome completo <span class="req">*</span></label>
+            <input type="text" id="tutor_nome" name="tutor_nome" required autocomplete="name">
+            <div class="err">Informe nome e sobrenome.</div>
+          </div>
+          <div class="field c3">
+            <label class="lbl" for="cpf">CPF <span class="req">*</span></label>
+            <input type="text" id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" required aria-describedby="cpfHint">
+            <span class="hint below full-only" id="cpfHint">Necessário caso seja preciso emitir receita de medicamento controlado.</span>
+            <span class="hint below ret-only">Use o mesmo CPF informado no primeiro atendimento.</span>
+            <div class="err">CPF inválido.</div>
+          </div>
+          <div class="field c3">
+            <label class="lbl" for="telefone">Telefone / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(31) 90000-0000" maxlength="15" required autocomplete="tel">
+            <div class="err">Telefone inválido.</div>
+          </div>
+          <div class="field c6">
+            <label class="lbl" for="email">E-mail <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+            <div class="err">E-mail inválido.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ======== ENDEREÇO ======== -->
+      <fieldset>
+        <legend>Endereço do atendimento</legend>
+        <div class="grid">
+          <div class="field c2">
+            <label class="lbl" for="cep">CEP <span class="req">*</span></label>
+            <input type="text" id="cep" name="cep" inputmode="numeric" placeholder="00000-000" maxlength="9" required autocomplete="postal-code">
+            <div class="err">CEP inválido.</div>
+          </div>
+          <div class="field c4">
+            <label class="lbl" for="rua">Rua / Avenida <span class="req">*</span></label>
+            <input type="text" id="rua" name="rua" required autocomplete="address-line1">
+            <div class="err">Informe a rua.</div>
+          </div>
+          <div class="field c2">
+            <label class="lbl" for="numero">Número <span class="req">*</span></label>
+            <input type="text" id="numero" name="numero" required>
+            <div class="err">Informe o número.</div>
+          </div>
+          <div class="field c4">
+            <label class="lbl" for="complemento">Complemento</label>
+            <input type="text" id="complemento" name="complemento" placeholder="Apto, bloco, ponto de referência">
+          </div>
+          <div class="field c3">
+            <label class="lbl" for="bairro">Bairro <span class="req">*</span></label>
+            <input type="text" id="bairro" name="bairro" required>
+            <div class="err">Informe o bairro.</div>
+          </div>
+          <div class="field c3">
+            <label class="lbl" for="cidade">Cidade <span class="req">*</span></label>
+            <input type="text" id="cidade" name="cidade" required autocomplete="address-level2">
+            <div class="err">Informe a cidade.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ======== DATAS ======== -->
+      <fieldset>
+        <legend>Datas de preferência</legend>
+        <p class="hint" style="margin:-4px 0 14px;font-size:15px">Escolha duas datas possíveis. Dias riscados não estão disponíveis na agenda.</p>
+        <div class="grid">
+          <div class="field c3" data-field="data1">
+            <span class="lbl" id="lbl-data1">1ª opção de data <span class="req">*</span></span>
+            <div class="date-wrap" data-date="data1"></div>
+            <div class="err">Escolha a 1ª data.</div>
+          </div>
+          <div class="field c3" data-field="data2">
+            <span class="lbl" id="lbl-data2">2ª opção de data <span class="req">*</span></span>
+            <div class="date-wrap" data-date="data2"></div>
+            <div class="err">Escolha uma 2ª data diferente da 1ª.</div>
+          </div>
+        </div>
+        <div class="cal-status" id="calStatus"></div>
+      </fieldset>
+
+      <!-- ======== FINAL ======== -->
+      <fieldset>
+        <legend>Para finalizar</legend>
+        <div class="grid">
+          <div class="field c6 full-only" data-group="origem">
+            <span class="lbl">Como nos conheceu? <span class="req">*</span></span>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="origem" value="Indicação" required><span>Indicação</span></label>
+              <label class="choice"><input type="radio" name="origem" value="Instagram"><span>Instagram</span></label>
+              <label class="choice"><input type="radio" name="origem" value="Outro"><span>Outro</span></label>
+            </div>
+            <div class="err">Selecione uma opção.</div>
+            <div class="reveal" id="origemReveal">
+              <input type="text" id="origem_outro" name="origem_outro" placeholder="Conte como nos encontrou" aria-label="Como nos conheceu (outro)">
+            </div>
+          </div>
+          <div class="field c6 full-only" data-group="autoriza_fotos">
+            <span class="lbl">Você autoriza a postagem de fotos do seu pet nas nossas redes sociais? <span class="req">*</span></span>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="autoriza_fotos" value="Sim" required><span>Sim</span></label>
+              <label class="choice"><input type="radio" name="autoriza_fotos" value="Não"><span>Não</span></label>
+            </div>
+            <div class="err">Selecione uma opção.</div>
+          </div>
+          <div class="field c6" data-group="lgpd">
+            <label class="consent">
+              <input type="checkbox" name="lgpd" value="Sim">
+              <span>Autorizo o uso dos dados informados para agendamento e atendimento veterinário, conforme a LGPD. Os dados não são compartilhados com terceiros. <span class="req">*</span></span>
+            </label>
+            <div class="err">É preciso autorizar o uso dos dados para enviar a solicitação.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="submit-row">
+        <button type="submit" class="submit" id="btnSubmit">Enviar solicitação</button>
+        <div class="form-msg" id="formMsg" role="alert"></div>
+      </div>
+    </form>
+
+    <div id="sucesso" role="status">
+      <div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h2>Solicitação enviada!</h2>
+      <p id="sucessoTxt">Recebemos os dados. A Dra. Jennifer vai confirmar a data e o horário com você pelo WhatsApp.</p>
+      <p>Enquanto isso, acompanhe dicas no Instagram <a href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">@jenniferaragao.vet</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Dra. Jennifer Aragão · Médica Veterinária · Medicina Felina<br>
+    Belo Horizonte e região · <a href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">@jenniferaragao.vet</a>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO
+   - ENDPOINT: URL do Web App do Google Apps Script (arquivo apps-script.gs).
+     Vazio = modo demonstração (nada é enviado).
+   - Os valores abaixo valem só como padrão; quando o ENDPOINT estiver
+     configurado, a agenda real (dias ocupados, dias de atendimento e
+     antecedência) vem do Apps Script.
+   ===================================================================== */
+const CONFIG = {
+  ENDPOINT: "",
+  WORK_DAYS: [1,2,3,4,5,6],   // 0=dom ... 6=sáb
+  MIN_DAYS_AHEAD: 1,           // antecedência mínima (dias)
+  MAX_DAYS_AHEAD: 60,          // até quantos dias à frente pode agendar
+  PHOTO_MAX_PX: 1280           // a foto é reduzida antes do envio
+};
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const form = $("#form");
+const onlyDigits = v => v.replace(/\D/g, "");
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtBR = s => { const [y,m,d] = s.split("-"); return `${d}/${m}/${y}`; };
+
+if (!CONFIG.ENDPOINT) $("#demoBanner").style.display = "block";
+
+/* ---------------- Máscaras ---------------- */
+$("#cpf").addEventListener("input", e => {
+  let v = onlyDigits(e.target.value).slice(0,11);
+  v = v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+  e.target.value = v;
+});
+$("#telefone").addEventListener("input", e => {
+  let v = onlyDigits(e.target.value).slice(0,11);
+  if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,"($1) $2-$3");
+  else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,"($1) $2-$3");
+  else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/,"($1) $2");
+  else if (v.length) v = "(" + v;
+  e.target.value = v;
+});
+$("#cep").addEventListener("input", e => {
+  let v = onlyDigits(e.target.value).slice(0,8);
+  e.target.value = v.length > 5 ? v.slice(0,5) + "-" + v.slice(5) : v;
+  if (v.length === 8) buscaCep(v);
+});
+
+async function buscaCep(cep){
+  try{
+    const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    const j = await r.json();
+    if (j.erro) return;
+    if (j.logradouro) $("#rua").value = j.logradouro;
+    if (j.bairro) $("#bairro").value = j.bairro;
+    if (j.localidade) $("#cidade").value = `${j.localidade}/${j.uf}`;
+    ["rua","bairro","cidade"].forEach(id => clearErr($("#"+id)));
+    $("#numero").focus();
+  }catch(_){ /* sem internet ou ViaCEP fora: preenchimento manual */ }
+}
+
+/* ---------------- Validações ---------------- */
+function cpfValido(c){
+  c = onlyDigits(c);
+  if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+  for (let t = 9; t < 11; t++){
+    let s = 0;
+    for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
+    if (((10 * s) % 11) % 10 !== +c[t]) return false;
+  }
+  return true;
+}
+const fieldOf = el => el.closest(".field");
+function setErr(el, on){ const f = fieldOf(el); if (f) f.classList.toggle("invalid", on); return !on; }
+function clearErr(el){ setErr(el, false); }
+
+/* ---------------- Pacientes (um ou mais) ---------------- */
+const petsBox = $("#pets");
+const petFotos = {};
+const MAX_PETS = 6;
+let petSeq = 0;
+const isRetorno = () => $('input[name="tipo"]:checked').value === "retorno";
+
+function petHTML(u){
+  const radios = (k, opts) => opts.map((v, i) =>
+    `<label class="choice"><input type="radio" name="${k}_${u}" data-k="${k}" value="${v}"${i === 0 ? " required" : ""}><span>${v}</span></label>`).join("");
+  const checks = (k, opts) => opts.map(v =>
+    `<label class="choice"><input type="checkbox" name="${k}_${u}" data-k="${k}" value="${v}"><span>${v}</span></label>`).join("");
+  return `
+  <div class="pet-head"><h3>Animal</h3><button type="button" class="pet-remove">Remover</button></div>
+  <div class="grid">
+    <div class="field c6 full-only">
+      <span class="lbl">Foto do animal</span>
+      <label class="photo-drop" for="foto_${u}">
+        <div class="photo-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </div>
+        <div class="photo-text">
+          <strong class="photo-label">Toque para enviar uma foto</strong>
+          <span>JPG ou PNG. Ajuda a Dra. a conhecer o paciente antes da visita.</span>
+        </div>
+      </label>
+      <input type="file" id="foto_${u}" class="pet-foto" accept="image/*" style="display:none">
+      <div class="err">Não foi possível ler essa imagem. Tente outra.</div>
+    </div>
+
+    <div class="field c3 f-nome">
+      <label class="lbl" for="nome_${u}">Nome do animal <span class="req">*</span></label>
+      <input type="text" id="nome_${u}" data-k="nome" autocomplete="off">
+      <div class="err">Informe o nome do animal.</div>
+    </div>
+    <div class="field c3 full-only">
+      <label class="lbl" for="especie_${u}">Espécie <span class="req">*</span></label>
+      <select id="especie_${u}" data-k="especie">
+        <option value="">Selecione</option><option>Gato</option><option>Cachorro</option>
+      </select>
+      <div class="err">Selecione a espécie.</div>
+    </div>
+
+    <div class="field c6 ret-only">
+      <label class="lbl" for="motivo_${u}">Motivo do retorno <span class="hint" style="display:inline">(opcional)</span></label>
+      <textarea id="motivo_${u}" data-k="motivo_retorno" maxlength="1000" style="min-height:80px" placeholder="Ex.: reavaliação, resultado de exames, nova queixa…"></textarea>
+    </div>
+
+    <div class="field c3 full-only">
+      <label class="lbl" for="idade_${u}">Idade <span class="req">*</span></label>
+      <div class="inline">
+        <input type="number" id="idade_${u}" data-k="idade" min="0" max="40" step="1" inputmode="numeric">
+        <select data-k="idade_unidade" aria-label="Unidade da idade"><option>anos</option><option>meses</option></select>
+      </div>
+      <div class="err">Informe a idade (aproximada, se não souber).</div>
+    </div>
+    <div class="field c3 full-only">
+      <label class="lbl" for="raca_${u}">Raça <span class="hint" style="display:inline">(se tiver)</span></label>
+      <input type="text" id="raca_${u}" data-k="raca" placeholder="Ex.: SRD, Persa, Siamês…">
+    </div>
+
+    <div class="field c3 full-only">
+      <label class="lbl" for="cor_${u}">Cor dos pelos <span class="req">*</span></label>
+      <input type="text" id="cor_${u}" data-k="cor" placeholder="Ex.: preto e branco, tigrado…">
+      <div class="err">Informe a cor dos pelos.</div>
+    </div>
+    <div class="field c3 full-only">
+      <span class="lbl">Castrado? <span class="req">*</span></span>
+      <div class="choices">${radios("castrado", ["Sim", "Não"])}</div>
+      <div class="err">Selecione uma opção.</div>
+    </div>
+
+    <div class="field c6 full-only only-cat">
+      <span class="lbl">Testado para FIV/FeLV? <span class="req">*</span></span>
+      <div class="choices">${radios("fiv_felv", ["Sim, negativo", "Sim, positivo para um dos dois", "Não foi testado", "Não sei"])}</div>
+      <div class="err">Selecione uma opção.</div>
+    </div>
+
+    <div class="field c6 full-only">
+      <span class="lbl">Doença crônica (Leishmaniose, FIV, etc)? <span class="req">*</span></span>
+      <div class="choices">${radios("doenca_cronica", ["Sim", "Não", "Não sei"])}</div>
+      <div class="err">Selecione uma opção.</div>
+      <div class="reveal cronica-reveal">
+        <div class="field" style="margin:0">
+          <label class="lbl" for="cronica_${u}">Qual(is)? <span class="req">*</span></label>
+          <input type="text" id="cronica_${u}" data-k="doenca_cronica_qual" maxlength="200" placeholder="Ex.: doença renal crônica, diabetes, FIV…">
+          <div class="err">Informe qual doença.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field c6 full-only">
+      <span class="lbl">Temperamento do animal <span class="req">*</span><span class="hint">Marque todas as opções que se aplicam.</span></span>
+      <div class="choices">${checks("temperamento", ["Sociável", "Permite manipulação", "Tímido", "Tem medo de pessoas estranhas", "Não permite manipulação", "Agressivo", "Medroso"])}</div>
+      <div class="err">Marque pelo menos uma opção.</div>
+    </div>
+
+    <div class="field c6 full-only">
+      <span class="lbl">O animal é microchipado? <span class="req">*</span></span>
+      <div class="choices">${radios("microchip", ["Sim", "Não"])}</div>
+      <div class="err">Selecione uma opção.</div>
+      <div class="reveal chip-reveal">
+        <div class="field" style="margin:0">
+          <label class="lbl" for="chip_${u}">Número do microchip <span class="req">*</span></label>
+          <input type="text" id="chip_${u}" data-k="microchip_numero" inputmode="numeric" maxlength="20" placeholder="Geralmente 15 dígitos">
+          <div class="err">Informe o número do microchip.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field c6 full-only">
+      <label class="lbl" for="hist_${u}">Breve histórico <span class="req">*</span><span class="hint">Qual o motivo do atendimento? Queixas, sintomas, há quanto tempo, medicações em uso.</span></label>
+      <textarea id="hist_${u}" data-k="historico" maxlength="2000"></textarea>
+      <div class="err">Conte brevemente o motivo do atendimento.</div>
+    </div>
+  </div>`;
+}
+
+function renumerar(){
+  const pets = $$(".pet");
+  pets.forEach((p, i) => $("h3", p).textContent = `Animal ${i + 1}`);
+  petsBox.classList.toggle("multi", pets.length > 1);
+  $("#petsLegend").textContent = pets.length > 1 ? "Os pacientes" : "O paciente";
+  $("#addPet").disabled = pets.length >= MAX_PETS;
+}
+function addPet(focus){
+  const u = ++petSeq;
+  const div = document.createElement("div");
+  div.className = "pet"; div.dataset.pet = u;
+  div.innerHTML = petHTML(u);
+  petsBox.appendChild(div);
+  renumerar();
+  if (focus){ div.scrollIntoView({ behavior:"smooth", block:"start" }); $('[data-k="nome"]', div).focus({ preventScroll:true }); }
+}
+$("#addPet").addEventListener("click", () => addPet(true));
+petsBox.addEventListener("click", e => {
+  const b = e.target.closest(".pet-remove"); if (!b) return;
+  const pet = b.closest(".pet"); delete petFotos[pet.dataset.pet]; pet.remove(); renumerar();
+});
+addPet(false);
+
+/* ---------------- Mudanças nos campos ---------------- */
+form.addEventListener("change", async e => {
+  const t = e.target;
+  if (t.name === "tipo"){
+    form.classList.toggle("is-retorno", isRetorno());
+    $$(".field.invalid").forEach(f => f.classList.remove("invalid"));
+    $("#formMsg").textContent = "";
+  }
+  if (t.dataset.k === "microchip") $(".chip-reveal", t.closest(".pet")).classList.toggle("show", t.value === "Sim");
+  if (t.dataset.k === "doenca_cronica") $(".cronica-reveal", t.closest(".pet")).classList.toggle("show", t.value === "Sim");
+  if (t.dataset.k === "especie") t.closest(".pet").classList.toggle("is-gato", t.value === "Gato");
+  if (t.name === "origem") {
+    $("#origemReveal").classList.toggle("show", t.value === "Outro");
+    if (t.value === "Outro") $("#origem_outro").focus();
+  }
+  if (t.classList.contains("pet-foto") && t.files[0]){
+    const pet = t.closest(".pet");
+    try{
+      const f = await resizeImage(t.files[0], CONFIG.PHOTO_MAX_PX);
+      petFotos[pet.dataset.pet] = f;
+      const th = $(".photo-thumb", pet);
+      th.style.backgroundImage = `url(${f.dataUrl})`; th.classList.add("has");
+      $(".photo-label", pet).textContent = "Foto adicionada · toque para trocar";
+      clearErr(t);
+    }catch(_){ delete petFotos[pet.dataset.pet]; setErr(t, true); }
+  }
+  if (t.type === "radio" || t.type === "checkbox") clearErr(t);
+});
+form.addEventListener("input", e => {
+  if (e.target.dataset.k === "microchip_numero") e.target.value = onlyDigits(e.target.value);
+  if (fieldOf(e.target)?.classList.contains("invalid")) clearErr(e.target);
+});
+
+/* ---------------- Foto ---------------- */
+function resizeImage(file, max){
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL("image/jpeg", 0.85);
+      URL.revokeObjectURL(img.src);
+      res({ dataUrl, base64: dataUrl.split(",")[1], mime: "image/jpeg",
+            name: (file.name.replace(/\.[^.]+$/, "") || "foto") + ".jpg" });
+    };
+    img.onerror = rej;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+/* ---------------- Calendário ---------------- */
+const agenda = { unavailable: new Set(), workDays: CONFIG.WORK_DAYS,
+                 minAhead: CONFIG.MIN_DAYS_AHEAD, maxAhead: CONFIG.MAX_DAYS_AHEAD };
+const selected = { data1: "", data2: "" };
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+
+function dayDisabled(d){
+  const t = today0();
+  if (d < addDays(t, agenda.minAhead) || d > addDays(t, agenda.maxAhead)) return true;
+  if (!agenda.workDays.includes(d.getDay())) return true;
+  return agenda.unavailable.has(iso(d));
+}
+
+function buildPicker(wrap){
+  const key = wrap.dataset.date;
+  wrap.innerHTML = `
+    <button type="button" class="date-btn" aria-haspopup="dialog" aria-labelledby="lbl-${key}">
+      <span class="ph">Selecionar data</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+    </button>
+    <div class="cal" role="dialog" aria-label="Escolher data"></div>`;
+  const btn = $(".date-btn", wrap), cal = $(".cal", wrap);
+  let view = new Date(addDays(today0(), agenda.minAhead)); view.setDate(1);
+
+  function render(){
+    const y = view.getFullYear(), m = view.getMonth();
+    const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+    const minMonth = new Date(addDays(today0(), agenda.minAhead)); minMonth.setDate(1);
+    const maxMonth = new Date(addDays(today0(), agenda.maxAhead)); maxMonth.setDate(1);
+    const other = key === "data1" ? selected.data2 : selected.data1;
+    let html = `<div class="cal-head">
+        <button type="button" class="cal-nav" data-nav="-1" aria-label="Mês anterior" ${view <= minMonth ? "disabled" : ""}>‹</button>
+        <strong>${MESES[m]} ${y}</strong>
+        <button type="button" class="cal-nav" data-nav="1" aria-label="Próximo mês" ${view >= maxMonth ? "disabled" : ""}>›</button>
+      </div><div class="cal-grid">` +
+      ["D","S","T","Q","Q","S","S"].map(d => `<div class="dow">${d}</div>`).join("") +
+      "<div></div>".repeat(first.getDay());
+    for (let i = 1; i <= days; i++){
+      const d = new Date(y, m, i), s = iso(d);
+      const cls = s === selected[key] ? "sel" : (s === other ? "other" : "");
+      html += `<button type="button" class="day ${cls}" data-day="${s}" ${dayDisabled(d) || s === other ? "disabled" : ""}>${i}</button>`;
+    }
+    html += `</div><div class="cal-legend"><span><i style="background:var(--teal)"></i>escolhida</span>${other ? '<span><i style="background:var(--tint-pink)"></i>outra opção</span>' : ""}<span><i style="background:#E8E1E4"></i>indisponível</span></div>`;
+    cal.innerHTML = html;
+  }
+  btn.addEventListener("click", () => {
+    const open = !cal.classList.contains("open");
+    $$(".cal.open").forEach(c => c.classList.remove("open"));
+    if (open){
+      if (selected[key]){ const [yy,mm] = selected[key].split("-"); view = new Date(+yy, +mm - 1, 1); }
+      render(); cal.classList.add("open");
+    }
+  });
+  cal.addEventListener("click", e => {
+    const nav = e.target.closest("[data-nav]");
+    if (nav){ view.setMonth(view.getMonth() + +nav.dataset.nav); render(); return; }
+    const day = e.target.closest("[data-day]");
+    if (day && !day.disabled){
+      selected[key] = day.dataset.day;
+      const d = new Date(selected[key] + "T12:00:00");
+      btn.querySelector("span").textContent = d.toLocaleDateString("pt-BR", { weekday:"long", day:"2-digit", month:"long" });
+      btn.querySelector("span").classList.remove("ph");
+      cal.classList.remove("open");
+      setErr(btn, false);
+    }
+  });
+  wrap.refresh = () => { if (cal.classList.contains("open")) render(); };
+}
+$$(".date-wrap").forEach(buildPicker);
+document.addEventListener("click", e => { if (!e.target.closest(".date-wrap")) $$(".cal.open").forEach(c => c.classList.remove("open")); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".cal.open").forEach(c => c.classList.remove("open")); });
+
+async function carregarAgenda(){
+  if (!CONFIG.ENDPOINT) return;
+  const st = $("#calStatus");
+  st.textContent = "Consultando a agenda…";
+  try{
+    const r = await fetch(CONFIG.ENDPOINT + "?action=disponibilidade");
+    const j = await r.json();
+    agenda.unavailable = new Set(j.unavailable || []);
+    if (Array.isArray(j.workDays)) agenda.workDays = j.workDays;
+    if (Number.isFinite(j.minDaysAhead)) agenda.minAhead = j.minDaysAhead;
+    if (Number.isFinite(j.maxDaysAhead)) agenda.maxAhead = j.maxDaysAhead;
+    st.textContent = "";
+    $$(".date-wrap").forEach(w => w.refresh && w.refresh());
+  }catch(_){
+    st.textContent = "Não foi possível consultar a agenda agora. Escolha as datas e a Dra. confirma a disponibilidade.";
+  }
+}
+carregarAgenda();
+
+/* ---------------- Envio ---------------- */
+function validar(){
+  let ok = true, first = null;
+  const fail = el => { ok = false; setErr(el, true); if (!first) first = el; };
+  const chk = (el, bad) => bad ? fail(el) : clearErr(el);
+  const retorno = isRetorno();
+
+  $$(".pet").forEach(pet => {
+    const q = k => $(`[data-k="${k}"]`, pet);
+    const marcado = k => $(`[data-k="${k}"]:checked`, pet);
+    chk(q("nome"), !q("nome").value.trim());
+    if (retorno) return;
+    ["especie", "cor", "historico"].forEach(k => chk(q(k), !q(k).value.trim()));
+    chk(q("idade"), q("idade").value === "" || +q("idade").value < 0);
+    ["castrado", "doenca_cronica", "microchip", "temperamento"].forEach(k => chk(q(k), !marcado(k)));
+    if (q("especie").value === "Gato") chk(q("fiv_felv"), !marcado("fiv_felv")); else clearErr(q("fiv_felv"));
+    chk(q("microchip_numero"), marcado("microchip")?.value === "Sim" && !q("microchip_numero").value.trim());
+    chk(q("doenca_cronica_qual"), marcado("doenca_cronica")?.value === "Sim" && !q("doenca_cronica_qual").value.trim());
+  });
+
+  ["rua","numero","bairro","cidade"].forEach(id => chk($("#"+id), !$("#"+id).value.trim()));
+  chk($("#tutor_nome"), $("#tutor_nome").value.trim().split(/\s+/).length < 2);
+  chk($("#cpf"), !cpfValido($("#cpf").value));
+  chk($("#telefone"), onlyDigits($("#telefone").value).length < 10);
+  chk($("#email"), !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("#email").value.trim()));
+  chk($("#cep"), onlyDigits($("#cep").value).length !== 8);
+
+  if (!retorno) ["origem","autoriza_fotos"].forEach(n => chk($(`input[name="${n}"]`), !$(`input[name="${n}"]:checked`)));
+  chk($('input[name="lgpd"]'), !$('input[name="lgpd"]').checked);
+
+  const b1 = $('[data-date="data1"] .date-btn'), b2 = $('[data-date="data2"] .date-btn');
+  chk(b1, !selected.data1);
+  chk(b2, !selected.data2 || selected.data2 === selected.data1);
+
+  if (first){ fieldOf(first).scrollIntoView({ behavior:"smooth", block:"center" }); }
+  return ok;
+}
+
+function coletar(){
+  const v = id => $("#"+id).value.trim();
+  const radio = n => $(`input[name="${n}"]:checked`)?.value || "";
+  const retorno = isRetorno();
+  const pets = $$(".pet").map(pet => {
+    const q = k => ($(`[data-k="${k}"]`, pet)?.value || "").trim();
+    const marcado = k => $(`[data-k="${k}"]:checked`, pet)?.value || "";
+    if (retorno) return { nome: q("nome"), motivo_retorno: q("motivo_retorno") };
+    const foto = petFotos[pet.dataset.pet];
+    return {
+      nome: q("nome"), especie: q("especie"),
+      idade: `${q("idade")} ${q("idade_unidade")}`,
+      raca: q("raca"), cor: q("cor"),
+      castrado: marcado("castrado"),
+      fiv_felv: q("especie") === "Gato" ? marcado("fiv_felv") : "",
+      doenca_cronica: marcado("doenca_cronica"),
+      doenca_cronica_qual: marcado("doenca_cronica") === "Sim" ? q("doenca_cronica_qual") : "",
+      temperamento: $$('[data-k="temperamento"]:checked', pet).map(i => i.value),
+      microchip: marcado("microchip"),
+      microchip_numero: marcado("microchip") === "Sim" ? q("microchip_numero") : "",
+      historico: q("historico"),
+      foto: foto ? { base64: foto.base64, mime: foto.mime, name: foto.name } : null
+    };
+  });
+  const origem = radio("origem");
+  return {
+    enviado_em: new Date().toISOString(),
+    tipo: retorno ? "retorno" : "primeira",
+    pets,
+    tutor: { nome: v("tutor_nome"), cpf: onlyDigits(v("cpf")), telefone: v("telefone"), email: v("email") },
+    endereco: { cep: v("cep"), rua: v("rua"), numero: v("numero"), complemento: v("complemento"),
+                bairro: v("bairro"), cidade: v("cidade") },
+    datas: [selected.data1, selected.data2],
+    origem: retorno ? "" : (origem === "Outro" && v("origem_outro") ? `Outro: ${v("origem_outro")}` : origem),
+    autoriza_fotos: retorno ? "" : radio("autoriza_fotos"),
+    lgpd: true
+  };
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  $("#formMsg").textContent = "";
+  if (form.website.value) return;            // honeypot: robô
+  if (!validar()){ $("#formMsg").textContent = "Confira os campos destacados."; return; }
+
+  const dados = coletar();
+  const btn = $("#btnSubmit");
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try{
+    if (CONFIG.ENDPOINT){
+      // text/plain evita o preflight de CORS no Apps Script
+      const r = await fetch(CONFIG.ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "Falha no envio");
+    } else {
+      console.log("[demo] payload:", JSON.stringify({ ...dados, pets: dados.pets.map(p => ({ ...p, foto: p.foto ? `(${Math.round(p.foto.base64.length*0.75/1024)} KB)` : null })) }));
+      await new Promise(r => setTimeout(r, 600));
+    }
+    form.style.display = "none"; $("#formIntro").style.display = "none";
+    const nomes = dados.pets.map(p => p.nome); const nomesTxt = nomes.length > 1 ? nomes.slice(0, -1).join(", ") + " e " + nomes.at(-1) : nomes[0];
+    $("#sucessoTxt").textContent = `Recebemos a solicitação ${dados.tipo === "retorno" ? "de retorno " : ""}para ${nomesTxt}, com preferência por ${fmtBR(dados.datas[0])} ou ${fmtBR(dados.datas[1])}. A Dra. Jennifer vai confirmar o dia e o horário com você pelo WhatsApp.`;
+    $("#sucesso").style.display = "block";
+    $("#agendar").scrollIntoView({ behavior:"smooth" });
+  }catch(err){
+    $("#formMsg").textContent = "Não foi possível enviar agora. Tente novamente em instantes ou chame no Instagram @jenniferaragao.vet.";
+  }finally{
+    btn.disabled = false; btn.textContent = "Enviar solicitação";
+  }
+});
+</script>
+</body>
+</html>
