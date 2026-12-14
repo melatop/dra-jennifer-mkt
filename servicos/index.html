@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Jennifer Aragão · Médica veterinária</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Dra. Jennifer Aragão, médica veterinária: clínica geral para gatos e cães, especializada em felinos. Consulta em casa em Belo Horizonte e região metropolitana.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dra. Jennifer Aragão · Médica veterinária">
+<meta property="og:description" content="Clínica geral para gatos e cães, especializada em felinos. Consulta em casa em Belo Horizonte e região.">
+<meta property="og:image" content="https://jenniferaragao-vet.netlify.app/a-selva-em-casa/img/dra.jpg">
+<meta property="og:url" content="https://jenniferaragao-vet.netlify.app/servicos/">
+<style>
+  :root{
+    --mauve:#87495E; --mauve-dark:#6D2E46; --teal:#5897A0; --teal-dark:#3F7780;
+    --pink:#D1899D; --ink:#2D2D2D; --muted:#6B6468; --line:#E8DCE1;
+    --tint-pink:#FAEEF3; --tint-teal:#F0F8F9; --bg:#FCF9FA; --white:#fff;
+    --radius:14px;
+    --serif: Cambria, Caladea, "Iowan Old Style", Georgia, serif;
+    --sans: Calibri, Carlito, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg)}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.2;margin:0}
+  a{color:var(--mauve)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .center{text-align:center}
+
+  /* ---------- Hero ---------- */
+  header.hero{background:linear-gradient(180deg,var(--white) 0%,var(--tint-pink) 100%);padding:28px 0 52px;border-bottom:1px solid var(--line)}
+  .logo{display:block;width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:4px solid var(--white);box-shadow:0 8px 24px rgba(88,151,160,.28)}
+  .signature{text-align:center;margin:0 0 10px;font-family:var(--serif);color:var(--teal-dark);font-size:17px}
+  .signature strong{color:var(--mauve-dark)}
+  .creds{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0 0 24px;padding:0}
+  .creds li{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;color:var(--teal-dark)}
+  .hero h1{font-size:clamp(30px,5vw,44px);color:var(--mauve-dark);text-align:center}
+  .hero p.lead{max-width:640px;margin:16px auto 0;text-align:center;color:var(--muted);font-size:19px}
+  .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+  .cta{display:inline-block;background:var(--mauve);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.2px;border:2px solid var(--mauve)}
+  .cta:hover{background:var(--mauve-dark);border-color:var(--mauve-dark)}
+  .cta.ghost{background:transparent;color:var(--mauve)}
+  .cta.ghost:hover{background:var(--white);color:var(--mauve-dark)}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0}
+  section + section{border-top:1px solid var(--line)}
+  .kick{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark);font-weight:700;margin:0 0 6px}
+  .sec-head{text-align:center;margin-bottom:30px}
+  .sec-head h2{font-size:clamp(26px,4vw,34px);color:var(--mauve-dark)}
+  .sec-head p{color:var(--muted);margin:10px auto 0;max-width:600px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;list-style:none;margin:0;padding:0}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+  .card svg{width:34px;height:34px;color:var(--teal);margin-bottom:8px}
+  .card h3{font-size:21px;color:var(--mauve-dark);margin-bottom:6px}
+  .card p{margin:0;color:var(--muted)}
+  .card a.more{display:inline-block;margin-top:10px;font-weight:700;text-decoration:none}
+  .card a.more:hover{text-decoration:underline}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px 18px;position:relative}
+  .steps li::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--tint-teal);color:var(--teal-dark);font-weight:700;font-family:var(--serif);margin-bottom:10px}
+  .steps strong{display:block;font-family:var(--serif);color:var(--mauve-dark);font-size:18px;margin-bottom:4px}
+  .steps span{color:var(--muted);font-size:16px}
+  .area{margin:22px auto 0;max-width:620px;text-align:center;background:var(--tint-teal);border-radius:var(--radius);padding:14px 18px;color:var(--teal-dark)}
+
+  .about{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center}
+  .about img{width:100%;height:auto;border-radius:var(--radius);display:block;box-shadow:0 8px 24px rgba(135,73,94,.16)}
+  .about h2{font-size:30px;color:var(--mauve-dark);margin-bottom:10px}
+  .about p{margin:0 0 12px}
+
+  .free{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .free a.card{text-decoration:none;color:inherit;transition:border-color .15s}
+  .free a.card:hover{border-color:var(--pink)}
+
+  /* ---------- Depoimentos ---------- */
+  #depoimentos[hidden]{display:none}
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .quote{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:0;display:flex;flex-direction:column;gap:14px}
+  .quote blockquote{margin:0;font-size:17px;color:var(--ink)}
+  .quote blockquote::before{content:"\201C";font-family:var(--serif);color:var(--pink);font-size:40px;line-height:0;vertical-align:-14px;margin-right:4px}
+  .quote figcaption{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:15px}
+  .quote figcaption img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px}
+  .quote figcaption strong{color:var(--mauve-dark);display:block}
+
+  .band{background:var(--tint-pink);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center}
+  .band h3{font-size:22px;color:var(--mauve-dark)}
+  .band p{color:var(--muted);margin:8px auto 16px;max-width:520px}
+  .band .cta{padding:12px 24px}
+
+  footer{background:var(--mauve-dark);color:#F3E6EB;padding:28px 0;text-align:center;font-size:15px}
+  footer a{color:#fff;font-weight:700;text-decoration:none}
+
+  @media (max-width:700px){
+    body{font-size:16px}
+    section{padding:44px 0}
+    .cards,.steps,.free,.quotes{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;text-align:center}
+    .about img{max-width:240px;margin:0 auto}
+    .cta{width:100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="/atendimento-domiciliar/jennifer-aragao.jpg" width="200" height="200" alt="Dra. Jennifer Aragão segurando um gato cinza">
+    <p class="signature"><strong>Dra. Jennifer Aragão</strong></p>
+    <ul class="creds">
+      <li>Médica veterinária</li>
+      <li>Clínica geral</li>
+      <li>Especializada em felinos</li>
+    </ul>
+    <h1>Cuidado veterinário para gatos e cães</h1>
+    <p class="lead">Consultas de clínica geral, com especialização em felinos. Atendimento em casa em Belo Horizonte e região metropolitana.</p>
+    <div class="ctas">
+      <a class="cta" href="/atendimento-domiciliar/">Agendar consulta em casa</a>
+      <a class="cta ghost" href="#servicos">Ver serviços</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">Serviços</p>
+      <h2>Como posso cuidar do seu pet</h2>
+    </div>
+    <ul class="cards">
+      <li class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+        <h3>Consulta em casa</h3>
+        <p>O atendimento acontece no seu endereço, onde o animal se sente seguro. Sem caixa de transporte, trânsito ou sala de espera. Dá para atender mais de um animal na mesma visita.</p>
+        <a class="more" href="/atendimento-domiciliar/">Solicitar atendimento →</a>
+      </li>
+      <li class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>
+        <h3>Clínica geral</h3>
+        <p>Consultas para gatos e cães, com avaliação clínica, orientação ao tutor e prescrição de medicamentos quando necessário.</p>
+      </li>
+      <li class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>
+        <h3>Especialização em felinos</h3>
+        <p>Gatos têm necessidades próprias de manejo. O exame é feito com calma e com foco no bem-estar felino.</p>
+      </li>
+      <li class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <h3>Retornos</h3>
+        <p>Para quem já é cliente, o pedido de retorno é mais curto: basta o nome do animal e os seus dados. O cadastro é localizado pelo CPF.</p>
+        <a class="more" href="/atendimento-domiciliar/">Pedir retorno →</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">Consulta em casa</p>
+      <h2>Como funciona</h2>
+    </div>
+    <ol class="steps">
+      <li><strong>Você faz o pedido</strong><span>Preencha os dados do tutor, do animal e duas datas de preferência.</span></li>
+      <li><strong>A Dra. confirma</strong><span>A Dra. Jennifer confirma o dia e o horário com você pelo WhatsApp.</span></li>
+      <li><strong>O atendimento</strong><span>No dia marcado, a consulta acontece no endereço informado.</span></li>
+    </ol>
+    <p class="area"><strong>Área atendida:</strong> Belo Horizonte e região metropolitana.</p>
+    <div class="ctas"><a class="cta" href="/atendimento-domiciliar/">Agendar consulta em casa</a></div>
+  </div>
+</section>
+
+<section id="depoimentos" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">Depoimentos</p>
+      <h2>O que dizem os tutores</h2>
+    </div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap">
+    <div class="about">
+      <img src="/a-selva-em-casa/img/dra.jpg" loading="lazy" width="560" height="700" alt="Dra. Jennifer Aragão sorrindo com um gato cinza no colo">
+      <div>
+        <p class="kick">Quem atende</p>
+        <h2>Dra. Jennifer Aragão</h2>
+        <p>Médica veterinária em Belo Horizonte/MG, com atuação em clínica geral e especialização em felinos.</p>
+        <p>No Instagram, compartilha toda semana dicas de comportamento, saúde e bem-estar: <a href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">@jenniferaragao.vet</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="conteudo">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kick">Conteúdo gratuito</p>
+      <h2>Para ler antes da consulta</h2>
+    </div>
+    <div class="free">
+      <a class="card" href="/a-selva-em-casa/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>
+        <h3>Ebook A selva em casa</h3>
+        <p>Enriquecimento ambiental para gatos: como deixar a casa mais interessante para eles. Gratuito.</p>
+      </a>
+      <a class="card" href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+        <h3>@jenniferaragao.vet</h3>
+        <p>Dicas semanais no Instagram sobre comportamento, saúde e bem-estar.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="deixe-depoimento">
+  <div class="wrap">
+    <div class="band">
+      <h3>Já foi atendido pela Dra. Jennifer?</h3>
+      <p>Conte como foi. Sua experiência ajuda outros tutores a decidir.</p>
+      <a class="cta" href="/depoimentos/">Deixar meu depoimento</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Dra. Jennifer Aragão · Médica veterinária<br>
+    Belo Horizonte e região · <a href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">@jenniferaragao.vet</a>
+  </div>
+</footer>
+
+<script>
+/* Depoimentos aprovados ficam em depoimentos.json (lista vazia = seção escondida).
+   Formato de cada item: {"nome": "Ana", "pets": "Mel", "texto": "...", "foto": "fotos/mel.jpg"}  (foto é opcional) */
+(function () {
+  fetch("depoimentos.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (lista) {
+      if (!Array.isArray(lista) || !lista.length) return;
+      var box = document.getElementById("quotes");
+      lista.forEach(function (d) {
+        if (!d || !d.texto) return;
+        var fig = document.createElement("figure"); fig.className = "quote";
+        var bq = document.createElement("blockquote"); bq.textContent = d.texto;
+        var cap = document.createElement("figcaption");
+        if (d.foto) {
+          var img = document.createElement("img");
+          img.src = d.foto; img.alt = d.pets ? "Foto de " + d.pets : ""; img.loading = "lazy";
+          cap.appendChild(img);
+        }
+        var who = document.createElement("div");
+        var nome = document.createElement("strong"); nome.textContent = d.nome || "";
+        who.appendChild(nome);
+        if (d.pets) who.appendChild(document.createTextNode("Tutor(a) de " + d.pets));
+        cap.appendChild(who);
+        fig.appendChild(bq); fig.appendChild(cap);
+        box.appendChild(fig);
+      });
+      if (box.children.length) document.getElementById("depoimentos").hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
