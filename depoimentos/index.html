@@ -73,6 +73,11 @@
   #sucesso{display:none;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:44px 24px}
   #sucesso h2{color:var(--mauve-dark);font-size:30px;margin:14px 0 10px}
   #sucesso p{color:var(--muted);max-width:480px;margin:0 auto 10px}
+  #sucesso .insta{margin:22px auto 0;padding:18px 16px;border-top:1px solid var(--line);max-width:480px}
+  #sucesso .insta p{margin:0 auto 10px}
+  #sucesso .insta-handle{display:inline-block;font-weight:700;font-size:18px;color:var(--mauve-dark);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+  #sucesso .insta-handle:hover{background:var(--tint-teal)}
+  #sucesso .insta-sub{font-size:14px;margin-top:10px}
   #sucesso .check{width:64px;height:64px;border-radius:50%;background:var(--tint-teal);color:var(--teal);display:inline-flex;align-items:center;justify-content:center}
 
   footer{background:var(--mauve-dark);color:#F3E6EB;padding:28px 0;text-align:center;font-size:15px}
@@ -163,7 +168,11 @@
       <div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
       <h2>Obrigada pelo carinho!</h2>
       <p id="sucessoTxt">Seu depoimento chegou para a Dra. Jennifer.</p>
-      <p>Acompanhe dicas sobre gatos no Instagram <a href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">@jenniferaragao.vet</a>.</p>
+      <div class="insta">
+        <p>Se puder, poste seu depoimento também no seu Instagram e não esqueça de marcar a Dra. Jennifer:</p>
+        <a class="insta-handle" href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">@jenniferaragao.vet</a>
+        <p class="insta-sub">Assim mais tutores conhecem o trabalho dela.</p>
+      </div>
     </div>
   </div>
 </main>
@@ -289,6 +298,11 @@ form.addEventListener("submit", async e => {
     btn.disabled = false; btn.textContent = "Enviar depoimento";
   }
 });
+// Prévia da tela de agradecimento sem enviar nada: abra a página com ?obrigado
+if (new URLSearchParams(location.search).has("obrigado")) {
+  document.querySelector("form").style.display = "none";
+  document.getElementById("sucesso").style.display = "block";
+}
 </script>
 </body>
 </html>
