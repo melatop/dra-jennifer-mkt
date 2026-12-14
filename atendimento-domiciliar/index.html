@@ -23,7 +23,9 @@
 
   /* ---------- Hero ---------- */
   header.hero{background:linear-gradient(180deg,var(--white) 0%,var(--tint-pink) 100%);padding:28px 0 56px;border-bottom:1px solid var(--line)}
-  .logo{display:block;width:200px;height:200px;border-radius:50%;margin:0 auto 28px;box-shadow:0 8px 24px rgba(88,151,160,.28)}
+  .logo{display:block;width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:4px solid var(--white);box-shadow:0 8px 24px rgba(88,151,160,.28)}
+  .signature{text-align:center;margin:0 0 24px;font-family:var(--serif);color:var(--teal-dark);font-size:17px}
+  .signature strong{color:var(--mauve-dark)}
   .hero h1{font-size:clamp(30px,5vw,44px);color:var(--mauve-dark);text-align:center}
   .hero p.lead{max-width:620px;margin:16px auto 0;text-align:center;color:var(--muted);font-size:19px}
   .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0 0;padding:0;list-style:none}
@@ -154,7 +156,8 @@
 
 <header class="hero">
   <div class="wrap">
-    <img class="logo" src="logo-jennifer-aragao.png" alt="Jennifer Aragão · Médica Veterinária">
+    <img class="logo" src="jennifer-aragao.jpg" width="200" height="200" alt="Dra. Jennifer Aragão segurando um gato cinza">
+    <p class="signature"><strong>Dra. Jennifer Aragão</strong> · Médica veterinária de felinos</p>
     <h1>Atendimento veterinário em casa</h1>
     <p class="lead">Consulta no conforto do lar, sem caixa de transporte, sem trânsito e sem a sala de espera. Para o seu pet, menos estresse; para você, mais praticidade.</p>
     <ul class="perks">
