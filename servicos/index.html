@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dra. Jennifer Aragão · Médica veterinária">
 <meta property="og:description" content="Clínica geral para gatos e cães, especializada em felinos. Consulta em casa em Belo Horizonte e região.">
-<meta property="og:image" content="https://jenniferaragao-vet.netlify.app/a-selva-em-casa/img/dra.jpg">
-<meta property="og:url" content="https://jenniferaragao-vet.netlify.app/servicos/">
+<meta property="og:image" content="https://jenniferaragao-vet.netlify.app/servicos/dra.jpg">
+<meta property="og:url" content="https://jenniferaragao-vet.netlify.app/">
 <style>
   :root{
     --mauve:#87495E; --mauve-dark:#6D2E46; --teal:#5897A0; --teal-dark:#3F7780;
@@ -73,10 +73,6 @@
   .about h2{font-size:30px;color:var(--mauve-dark);margin-bottom:10px}
   .about p{margin:0 0 12px}
 
-  .free{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .free a.card{text-decoration:none;color:inherit;transition:border-color .15s}
-  .free a.card:hover{border-color:var(--pink)}
-
   /* ---------- Depoimentos ---------- */
   #depoimentos[hidden]{display:none}
   .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -98,7 +94,7 @@
   @media (max-width:700px){
     body{font-size:16px}
     section{padding:44px 0}
-    .cards,.steps,.free,.quotes{grid-template-columns:1fr}
+    .cards,.steps,.quotes{grid-template-columns:1fr}
     .about{grid-template-columns:1fr;text-align:center}
     .about img{max-width:240px;margin:0 auto}
     .cta{width:100%;text-align:center}
@@ -189,34 +185,13 @@
 <section id="sobre">
   <div class="wrap">
     <div class="about">
-      <img src="/a-selva-em-casa/img/dra.jpg" loading="lazy" width="560" height="700" alt="Dra. Jennifer Aragão sorrindo com um gato cinza no colo">
+      <img src="/servicos/dra.jpg" loading="lazy" width="560" height="700" alt="Dra. Jennifer Aragão sorrindo com um gato cinza no colo">
       <div>
         <p class="kick">Quem atende</p>
         <h2>Dra. Jennifer Aragão</h2>
         <p>Médica veterinária em Belo Horizonte/MG, com atuação em clínica geral e especialização em felinos.</p>
         <p>No Instagram, compartilha toda semana dicas de comportamento, saúde e bem-estar: <a href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">@jenniferaragao.vet</a></p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="conteudo">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="kick">Conteúdo gratuito</p>
-      <h2>Para ler antes da consulta</h2>
-    </div>
-    <div class="free">
-      <a class="card" href="/a-selva-em-casa/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>
-        <h3>Ebook A selva em casa</h3>
-        <p>Enriquecimento ambiental para gatos: como deixar a casa mais interessante para eles. Gratuito.</p>
-      </a>
-      <a class="card" href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
-        <h3>@jenniferaragao.vet</h3>
-        <p>Dicas semanais no Instagram sobre comportamento, saúde e bem-estar.</p>
-      </a>
     </div>
   </div>
 </section>
@@ -241,10 +216,10 @@
 </footer>
 
 <script>
-/* Depoimentos aprovados ficam em depoimentos.json (lista vazia = seção escondida).
+/* Depoimentos aprovados ficam em /servicos/depoimentos.json (lista vazia = seção escondida).
    Formato de cada item: {"nome": "Ana", "pets": "Mel", "texto": "...", "foto": "fotos/mel.jpg"}  (foto é opcional) */
 (function () {
-  fetch("depoimentos.json", { cache: "no-cache" })
+  fetch("/servicos/depoimentos.json", { cache: "no-cache" })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (lista) {
       if (!Array.isArray(lista) || !lista.length) return;

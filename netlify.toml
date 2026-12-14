@@ -12,8 +12,9 @@
 
 [[redirects]]
   from = "/"
-  to = "/a-selva-em-casa/"
-  status = 302
+  to = "/servicos/"
+  status = 200
+  force = true
 
 [[headers]]
   for = "/*/img/*"
