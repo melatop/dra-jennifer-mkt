@@ -371,6 +371,7 @@ const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbyXVM3dG5FP7qZFJO7pg25NgoodMpJZpwnmKHNKpy7xzKirVsGlZxiV_UCD6pENn-4A/exec",
   WORK_DAYS: [4,5,6],   // 0=dom ... 6=sáb (quinta, sexta e sábado)
   MIN_DAYS_AHEAD: 1,           // antecedência mínima (dias)
+  START_DATE: "2027-01-01",    // primeiro dia que pode ser escolhido (AAAA-MM-DD)
   MAX_DAYS_AHEAD: 60,          // até quantos dias à frente pode agendar
   PHOTO_MAX_PX: 1280           // a foto é reduzida antes do envio
 };
@@ -628,15 +629,23 @@ function resizeImage(file, max){
 
 /* ---------------- Calendário ---------------- */
 const agenda = { unavailable: new Set(), workDays: CONFIG.WORK_DAYS,
-                 minAhead: CONFIG.MIN_DAYS_AHEAD, maxAhead: CONFIG.MAX_DAYS_AHEAD };
+                 minAhead: CONFIG.MIN_DAYS_AHEAD, maxAhead: CONFIG.MAX_DAYS_AHEAD,
+                 startDate: CONFIG.START_DATE || "" };
 const selected = { data1: "", data2: "" };
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
+function firstDay(){
+  const a = addDays(today0(), agenda.minAhead);
+  if (!agenda.startDate) return a;
+  const s = new Date(agenda.startDate + "T00:00:00");
+  return s > a ? s : a;
+}
+
 function dayDisabled(d){
   const t = today0();
-  if (d < addDays(t, agenda.minAhead) || d > addDays(t, agenda.maxAhead)) return true;
+  if (d < firstDay() || d > addDays(t, agenda.maxAhead)) return true;
   if (!agenda.workDays.includes(d.getDay())) return true;
   return agenda.unavailable.has(iso(d));
 }
@@ -650,12 +659,12 @@ function buildPicker(wrap){
     </button>
     <div class="cal" role="dialog" aria-label="Escolher data"></div>`;
   const btn = $(".date-btn", wrap), cal = $(".cal", wrap);
-  let view = new Date(addDays(today0(), agenda.minAhead)); view.setDate(1);
+  let view = new Date(firstDay()); view.setDate(1);
 
   function render(){
     const y = view.getFullYear(), m = view.getMonth();
     const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
-    const minMonth = new Date(addDays(today0(), agenda.minAhead)); minMonth.setDate(1);
+    const minMonth = new Date(firstDay()); minMonth.setDate(1);
     const maxMonth = new Date(addDays(today0(), agenda.maxAhead)); maxMonth.setDate(1);
     const other = key === "data1" ? selected.data2 : selected.data1;
     let html = `<div class="cal-head">
@@ -711,6 +720,7 @@ async function carregarAgenda(){
     if (Array.isArray(j.workDays)) agenda.workDays = j.workDays;
     if (Number.isFinite(j.minDaysAhead)) agenda.minAhead = j.minDaysAhead;
     if (Number.isFinite(j.maxDaysAhead)) agenda.maxAhead = j.maxDaysAhead;
+    if (typeof j.startDate === "string") agenda.startDate = j.startDate;
     st.textContent = "";
     $$(".date-wrap").forEach(w => w.refresh && w.refresh());
   }catch(_){
