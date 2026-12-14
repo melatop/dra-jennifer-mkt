@@ -14,7 +14,7 @@
   "posts": [
     {
       "id": "2026-12-01-natal",
-      "versao": 1,
+      "versao": 2,
       "data": "2026-12-01",
       "tipo": "carrossel",
       "tema": "Gatos e decoração de Natal",
@@ -22,9 +22,10 @@
         "img/2026-12-01-natal/01.jpg",
         "img/2026-12-01-natal/02.jpg",
         "img/2026-12-01-natal/03.jpg",
-        "img/2026-12-01-natal/04.jpg"
+        "img/2026-12-01-natal/04.jpg",
+        "img/2026-12-01-natal/05.jpg"
       ],
-      "legenda": "🎄🐱 Bolinha balançando, luz piscando e galho para escalar: do ponto de vista do seu gato, a árvore de Natal é o brinquedo do ano.\n\nDá para ter árvore e gato na mesma sala com alguns cuidados. Fitas, festão e barbante podem ser engolidos e ficar presos no intestino. Lírios, comuns nos arranjos de fim de ano, são tóxicos para os rins dos gatos, inclusive o pólen e a água do vaso. E uma árvore bem firme evita queda e susto.\n\n⚠️ Atenção: se o seu gato mastigou algo da decoração, vomitou ou parou de comer, não espere passar: procure atendimento veterinário.\n\nSalve este post para quando for montar a decoração e mande para quem tem gato e árvore em casa.\n\n🩺 Atendo em Contagem e na Grande BH. Agende pelo link da bio.\n\n#gatos #medicinaveterinaria #natalcomgatos #comportamentofelino #contagem #veterinariabh #jenniferaragaovet",
+      "legenda": "🎄🐱 Bolinha balançando, luz piscando e galho para escalar: do ponto de vista do seu gato, a árvore de Natal é o brinquedo do ano.\n\nDá para ter árvore e gato na mesma sala com alguns cuidados:\n\n• Fitas e festão: se engolidos, podem ficar presos no intestino.\n• Pisca-pisca: mordidas nos fios ou nas lâmpadas podem causar queimaduras na boca e nos dentes ou choques elétricos graves, até fatais. Deixe os fios fora do alcance.\n• Enfeites que quebram: vidro e outros materiais frágeis viram cacos numa queda e podem ferir patas e boca. Prefira os inquebráveis.\n• Árvore firme: base pesada ou presa na parede evita que ela tombe quando o gato escalar.\n\n⚠️ Atenção: se o seu gato mastigou algo da decoração, vomitou ou parou de comer, não espere passar: procure atendimento veterinário.\n\nSalve este post para quando for montar a decoração e mande para quem tem gato e árvore em casa.\n\n🩺 Atendo em Contagem e na Grande BH. Agende pelo link da bio.\n\n#gatos #medicinaveterinaria #natalcomgatos #comportamentofelino #contagem #veterinariabh #jenniferaragaovet",
       "thumb": "img/2026-12-01-natal/thumb.jpg"
     },
     {
@@ -178,7 +179,7 @@
     },
     {
       "id": "2026-12-17-viagem",
-      "versao": 1,
+      "versao": 2,
       "data": "2026-12-17",
       "tipo": "carrossel",
       "tema": "Viagem de fim de ano: com quem fica o gato",
@@ -186,14 +187,15 @@
         "img/2026-12-17-viagem/01.jpg",
         "img/2026-12-17-viagem/02.jpg",
         "img/2026-12-17-viagem/03.jpg",
-        "img/2026-12-17-viagem/04.jpg"
+        "img/2026-12-17-viagem/04.jpg",
+        "img/2026-12-17-viagem/05.jpg"
       ],
-      "legenda": "🧳🐱 Vai viajar nas festas? Antes de fazer a mala, vale pensar no plano do gato.\n\nPara a maioria dos gatos, ficar em casa, no próprio território, é menos estressante do que viajar junto ou ir para um lugar desconhecido. Mas isso só funciona com organização: alguém que vá até a sua casa pelo menos uma vez por dia, água e caixa de areia em dobro e os contatos importantes anotados.\n\n⚠️ Atenção: gato não deve ficar dias sozinho sem ninguém conferir como ele está, mesmo com comida e água de sobra.\n\nSalve para lembrar antes da viagem. Ficou com dúvida? Me chama pelo link da bio.\n\n#viagemcomgato #petsitter #gatos #medicinaveterinaria #contagem #veterinariabh #jenniferaragaovet",
+      "legenda": "🧳🐱 Vai viajar nas festas? Antes de fazer a mala, vale pensar no plano do gato.\n\nPara a maioria dos gatos, ficar em casa, no próprio território, é menos estressante do que viajar junto ou ir para um lugar desconhecido. Com uma catsitter de confiança e um pouco de organização, dá certo:\n\n• Visita de apresentação: marque um encontro na sua casa, com você presente, para o gato cheirar, ouvir a voz e ganhar confiança no ritmo dele.\n• Casa segura: confira telas de proteção, janelas basculantes, portas que batem com o vento, fios e itens que possam ser engolidos.\n• Estoque extra: ração, sachês ou patês (se fizerem parte da rotina) e areia com margem para imprevistos, além de água limpa e fontes funcionando.\n• Saúde e emergência: deixe o contato do veterinário habitual, a carteirinha, as instruções de remédios por escrito (se houver) e uma autorização prévia para atendimento veterinário em caso de urgência.\n• Rotina por escrito: horários, alimentação, brincadeiras e tudo o que é normal para o seu gato.\n\n⚠️ Atenção: gato não deve ficar dias sozinho sem ninguém conferir como ele está, mesmo com comida e água de sobra.\n\nSalve para lembrar antes da viagem. Ficou com dúvida? Me chama pelo link da bio.\n\n#viagemcomgato #petsitter #gatos #medicinaveterinaria #contagem #veterinariabh #jenniferaragaovet",
       "thumb": "img/2026-12-17-viagem/thumb.jpg"
     },
     {
       "id": "2026-12-22-paozinho",
-      "versao": 1,
+      "versao": 2,
       "data": "2026-12-22",
       "tipo": "reels",
       "tema": "Por que o gato amassa pãozinho",
@@ -210,25 +212,25 @@
         {
           "tempo": "3–12 s",
           "cena": "Você no sofá com um dos gatos no colo.",
-          "fala": "Isso é um comportamento que vem de quando ele era filhote: amassar a barriga da mãe ajudava a descer o leite."
+          "fala": "Isso vem de quando ele era filhote: amassar a barriga da mãe ajudava a descer o leite."
         },
         {
-          "tempo": "12–22 s",
+          "tempo": "12–24 s",
           "cena": "Close da pata do Zack abrindo e fechando.",
-          "fala": "Adulto, ele continua fazendo quando está relaxado e confortável. E as patas têm glândulas de cheiro, então também é um jeito de marcar o que é dele."
+          "fala": "E tem mais: nas almofadinhas e entre os dedos existem glândulas que, quando ele amassa, liberam feromônios. A gente não sente esse cheiro, mas para ele é uma assinatura."
         },
         {
-          "tempo": "22–30 s",
+          "tempo": "24–34 s",
           "cena": "Raul amassando o seu colo; você sorri.",
-          "fala": "Ou seja: se ele amassa pãozinho em você, você foi escolhido."
+          "fala": "É uma marcação de território positiva: este lugar, ou esta pessoa, é familiar e seguro. E esse cheirinho ainda deixa ele mais relaxado antes de dormir."
         },
         {
-          "tempo": "30–35 s",
+          "tempo": "34–38 s",
           "cena": "Você para a câmera.",
           "texto": "Marca aqui quem tem um padeiro em casa 🥖"
         }
       ],
-      "legenda": "🥖🐱 Amassar pãozinho é um dos comportamentos mais fofos dos gatos, e tem explicação.\n\nÉ um hábito que vem da fase de filhote, quando eles amassavam a barriga da mãe para estimular a descida do leite. Na vida adulta, costuma aparecer quando o gato está relaxado e confortável. E como as patas têm glândulas de cheiro, também é uma forma de marcar território, incluindo você.\n\nSe as unhas incomodam, uma manta dobrada no colo resolve.\n\nMarca aqui quem tem um padeiro em casa!\n\n#amassarpaozinho #comportamentofelino #gatos #medicinaveterinaria #contagem #veterinariabh #jenniferaragaovet",
+      "legenda": "🥖🐱 Amassar pãozinho é um dos comportamentos mais fofos dos gatos, e tem explicação.\n\nO hábito vem da fase de filhote, quando eles amassavam a barriga da mãe para estimular a descida do leite. E tem mais: quando o gato amassa pãozinho, as glândulas dos coxins (as almofadinhas) e de entre os dedos liberam feromônios, chamados de podais ou interdigitais. A gente não sente esse cheiro, mas para o próprio gato e para outros felinos ele carrega informações importantes:\n\n🐾 Marcação de território positiva: ao pressionar as patas numa superfície macia ou em você, o gato deixa a sua \"assinatura olfativa\", sinalizando que aquele ambiente ou aquela pessoa é familiar, seguro e faz parte do território dele.\n🐾 Segurança e conforto: o cheiro cria uma espécie de bolha aromática reconfortante, que reforça o vínculo e deixa o gato mais relaxado antes de dormir.\n\nSe as unhas incomodam, uma manta dobrada no colo resolve.\n\nMarca aqui quem tem um padeiro em casa!\n\n#amassarpaozinho #comportamentofelino #gatos #medicinaveterinaria #contagem #veterinariabh #jenniferaragaovet",
       "gravacao": {
         "antes": [
           "Celular na vertical, câmera traseira, 1080p ou 4K a 30 fps. Limpe a lente antes.",
@@ -246,7 +248,7 @@
           },
           {
             "titulo": "Você no sofá explicando",
-            "como": "Com um dos gatos no colo, se ele topar. Fale a explicação do roteiro em duas partes: a do filhote e a do cheiro nas patas.",
+            "como": "Com um dos gatos no colo, se ele topar. Fale a explicação do roteiro em três partes: a do filhote, a dos feromônios das patas e a da marcação de território e do conforto.",
             "enquadre": "Celular apoiado na altura dos seus olhos, a 1 m, da cintura para cima. Sofá e instrumentos ao fundo.",
             "duracao": "10–20 s cada parte"
           },
