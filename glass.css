@@ -101,3 +101,9 @@ footer{background:rgba(109,46,70,.94) !important;-webkit-backdrop-filter:blur(12
   .box, .contact, .ch, .done, .form-sec .form, .cal{
     background:#fff !important;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* Selo "Powered by Netlify": o Netlify o coloca fixo no canto de baixo e, no celular,
+   ele cobria o @ do Instagram no rodapé. Espaço extra no fim de cada página. */
+@media (max-width:700px){
+  footer, p.foot{padding-bottom:88px !important}
+}
