@@ -156,6 +156,8 @@
   }
 </style>
 <link rel="stylesheet" href="/glass.css">
+<style>/* o calendário aberto fica por cima dos blocos seguintes (o efeito de vidro cria camadas separadas) */
+  fieldset:has(.cal.open){position:relative;z-index:30}</style>
 </head>
 <body>
 <div class="demo-banner" id="demoBanner">Modo demonstração: o envio ainda não está conectado (os dados não saem do navegador).</div>
