@@ -89,7 +89,7 @@
   .pet-photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--pink)}
   .pet-photo .ph svg{width:72px;height:72px}
   .pet-name{text-align:center;font-family:var(--serif);font-weight:700;color:var(--mauve-dark);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:6px 12px;font-size:16px;line-height:1.25}
-  .quote blockquote{margin:0;font-size:18px;line-height:1.6;color:var(--ink)}
+  .quote blockquote{margin:0;font-size:18px;line-height:1.6;color:var(--ink);white-space:pre-line}
   .quote blockquote::before{content:"\201C";display:block;font-family:var(--serif);color:var(--pink);font-size:64px;line-height:.6;height:28px}
   .quote .who{margin:14px 0 0;color:var(--mauve-dark);font-weight:700;font-family:var(--serif);font-size:17px}
   .car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
@@ -306,7 +306,7 @@
         var col = document.createElement("div"); col.className = "pet-col"; col.appendChild(ph);
         if (d.pets) { var tag = document.createElement("span"); tag.className = "pet-name"; tag.textContent = d.pets; col.appendChild(tag); }
         var body = document.createElement("div");
-        var bq = document.createElement("blockquote"); bq.textContent = d.texto;
+        var bq = document.createElement("blockquote"); bq.textContent = String(d.texto).trim();
         var who = document.createElement("p"); who.className = "who"; who.textContent = d.nome ? "— " + d.nome : "";
         body.appendChild(bq); body.appendChild(who);
         fig.appendChild(col); fig.appendChild(body);
