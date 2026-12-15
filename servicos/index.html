@@ -257,8 +257,24 @@
    Formato de cada item: {"nome": "Ana", "pets": "Mel", "texto": "...", "foto": "/servicos/fotos/mel.jpg"}  (foto é opcional) */
 (function () {
   var PATA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="9" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="14" cy="5.5" rx="2.2" ry="2.8"/><ellipse cx="18" cy="9" rx="2.2" ry="2.8"/><path d="M12 11c-3.2 0-6 3.4-6 6.2 0 1.8 1.4 2.8 3 2.8 1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-1 3-2.8 0-2.8-2.8-6.2-6-6.2z"/></svg>';
-  fetch("/servicos/depoimentos.json", { cache: "no-cache" })
-    .then(function (r) { return r.ok ? r.json() : []; })
+  /* Fonte principal: a planilha "Depoimentos", lida pelo script (só linhas "Publicado" com autorização).
+     Se o script falhar ou demorar, usa a cópia fixa em /servicos/depoimentos.json. */
+  var SCRIPT = "https://script.google.com/macros/s/AKfycbyXVM3dG5FP7qZFJO7pg25NgoodMpJZpwnmKHNKpy7xzKirVsGlZxiV_UCD6pENn-4A/exec?action=depoimentos";
+  function fixa() {
+    return fetch("/servicos/depoimentos.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .catch(function () { return []; });
+  }
+  function daPlanilha() {
+    return new Promise(function (ok, falha) {
+      var t = setTimeout(function () { falha(new Error("tempo")); }, 8000);
+      fetch(SCRIPT).then(function (r) { return r.json(); }).then(function (lista) {
+        clearTimeout(t);
+        if (Array.isArray(lista) && lista.length) ok(lista); else falha(new Error("vazio"));
+      }).catch(function (e) { clearTimeout(t); falha(e); });
+    });
+  }
+  daPlanilha().catch(fixa)
     .then(function (lista) {
       if (!Array.isArray(lista) || !lista.length) return;
       var track = document.getElementById("quotes");
