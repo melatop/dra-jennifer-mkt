@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "nome": "Ana",
+    "pets": "Paçoca",
+    "texto": "Dra Jennifer é a melhor! Cuida do Paçoca com muito carinho, mesmo a distância. E é sempre muito assertiva nos tratamentos necessários. Também tem as melhores dicas para os “pais” de primeira viagem! O Paçoca ama (e nós também)!",
+    "foto": "/servicos/fotos/pacoca.jpg"
+  },
+  {
+    "nome": "Mariana",
+    "pets": "Diego",
+    "texto": "Ótima profissional, super paciente e atenciosa. Faz questão de tirar todas as dúvidas e sempre pensa no melhor para o gatinho. Recomendo demais ❤️",
+    "foto": "/servicos/fotos/diego.jpg"
+  },
+  {
+    "nome": "Mariana",
+    "pets": "Prepretinho",
+    "texto": "Muito atenciosa e querida. Demonstrou 100% de dedicação e preocupação com o caso do meu gatinho.",
+    "foto": "/servicos/fotos/prepretinho.jpg"
+  },
+  {
+    "nome": "Flávio",
+    "pets": "Chitara",
+    "texto": "Cuidou muito bem da minha velinha. Recomendo 👍🏻",
+    "foto": "/servicos/fotos/chitara.jpg"
+  },
+  {
+    "nome": "Tainara",
+    "pets": "Francisco dos Milagres",
+    "texto": "Dra. Jennifer foi um achado incrível na vida do meu Chico! Ja no primeiro atendimento senti que encontrei uma veterinária que está ali por dedicação e amor. Entendeu como ele é enérgico, foi paciente e muito carinhosa, deu o tempinho dele. Nas consultas ele sempre está seguro e tranquilo. E eu também fico. Chico tem a saude frágil e ela sempre é muito dedicada à melhora dele. Confio totalmente e fico muito grata! Ele a adora!!!",
+    "foto": "/servicos/fotos/francisco.jpg"
+  },
+  {
+    "nome": "Juliana",
+    "pets": "Blue",
+    "texto": "A Jennifer foi super atenciosa com a Blue no tratamento inicial da leishmaniose, há uns anos atrás. Blue teve um ótimo acompanhamento ao longo daquele ano e, desde então, segue muito bem de saúde. Jennifer se mostrou uma profissional comprometida e empática.",
+    "foto": "/servicos/fotos/blue.jpg"
+  }
+]

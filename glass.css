@@ -1,0 +1,103 @@
+/* Efeito de vidro (liquid glass) das páginas da Dra. Jennifer.
+   Carregado depois do <style> de cada página: só muda fundo e superfícies.
+   Sem suporte a backdrop-filter, as superfícies ficam brancas quase opacas. */
+
+:root{
+  --glass-bg: rgba(255,255,255,.58);
+  --glass-bg-strong: rgba(255,255,255,.80);
+  --glass-border: rgba(255,255,255,.75);
+  --glass-edge: rgba(135,73,94,.12);
+  --glass-shadow: 0 10px 34px rgba(109,46,70,.10), 0 2px 6px rgba(109,46,70,.05);
+  --glass-hi: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35);
+  --glass-blur: blur(18px) saturate(165%);
+}
+
+/* Fundo com manchas suaves nas cores da marca, fixo atrás do conteúdo */
+html{background:#FCF9FA}
+body{background:transparent !important;position:relative}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(42vmax 42vmax at 8% 6%,  rgba(209,137,157,.38), transparent 62%),
+    radial-gradient(38vmax 38vmax at 96% 22%, rgba(88,151,160,.30),  transparent 62%),
+    radial-gradient(46vmax 46vmax at 78% 96%, rgba(209,137,157,.30), transparent 62%),
+    radial-gradient(36vmax 36vmax at 4% 78%,  rgba(88,151,160,.24),  transparent 62%),
+    linear-gradient(180deg,#FCF9FA 0%,#F7EEF2 100%);
+}
+
+/* Superfícies de vidro */
+.card, .steps li, .quote, .band, .area,
+fieldset, #sucesso, .perks li, .creds li,
+.box, .contact, .ch, .done, .form-sec .form{
+  background:var(--glass-bg) !important;
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border) !important;
+  box-shadow:var(--glass-shadow), var(--glass-hi), 0 0 0 1px var(--glass-edge);
+}
+.creds li{box-shadow:0 4px 14px rgba(109,46,70,.08), var(--glass-hi), 0 0 0 1px var(--glass-edge)}
+.form-sec .form{border-radius:18px;padding:22px}
+.band{background:linear-gradient(135deg,rgba(250,238,243,.72),rgba(240,248,249,.62)) !important}
+.area,.contact{background:linear-gradient(135deg,rgba(240,248,249,.75),rgba(255,255,255,.55)) !important}
+.box{background:linear-gradient(135deg,rgba(250,238,243,.78),rgba(255,255,255,.55)) !important}
+
+/* Calendário e caixas de texto: mais opacos para leitura */
+.cal{
+  background:var(--glass-bg-strong) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
+  backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--glass-border) !important;
+  box-shadow:0 16px 40px rgba(45,45,45,.16), var(--glass-hi) !important;
+}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea,.date-btn,
+.choice span,.photo-drop{
+  background:rgba(255,255,255,.78) !important;
+}
+.choice input:checked + span{background:rgba(240,248,249,.95) !important}
+
+/* Topos claros: deixam o fundo aparecer */
+header.hero{
+  background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(250,238,243,.30) 100%) !important;
+  border-bottom:1px solid rgba(255,255,255,.7) !important;
+}
+section + section{border-top-color:rgba(135,73,94,.10)}
+
+/* Topos e faixas cor de vinho (ebook e privacidade): brilho de vidro por cima */
+.hero:not(header), .top, .final{
+  background:
+    radial-gradient(60% 90% at 85% 0%, rgba(255,255,255,.16), transparent 60%),
+    linear-gradient(160deg,#8F4F66 0%,#87495E 45%,#6D2E46 100%) !important;
+}
+.chips li{
+  background:rgba(255,255,255,.16) !important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.28);
+}
+.cta-line, .alt, .author-sec{background:rgba(255,255,255,.35) !important}
+.alt{background:rgba(240,248,249,.45) !important}
+.author-sec{background:rgba(250,238,243,.45) !important}
+
+/* Botões */
+.cta, button.submit, .form button, .dl{
+  box-shadow:0 8px 22px rgba(109,46,70,.22), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.cta.ghost{
+  background:rgba(255,255,255,.45) !important;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+}
+.cta.ghost:hover{background:rgba(255,255,255,.75) !important}
+.btn{box-shadow:0 8px 22px rgba(0,0,0,.18), inset 0 -1px 0 rgba(135,73,94,.12)}
+
+/* Rodapé vinho com leve transparência */
+footer{background:rgba(109,46,70,.94) !important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* Sem backdrop-filter: superfícies quase opacas para manter o contraste */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .card, .steps li, .quote, .band, .area, fieldset, #sucesso, .perks li, .creds li,
+  .box, .contact, .ch, .done, .form-sec .form, .cal{background:rgba(255,255,255,.93) !important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .card, .steps li, .quote, .band, .area, fieldset, #sucesso, .perks li, .creds li,
+  .box, .contact, .ch, .done, .form-sec .form, .cal{
+    background:#fff !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
