@@ -90,6 +90,10 @@
   .pet-photo .ph svg{width:72px;height:72px}
   .pet-name{text-align:center;font-family:var(--serif);font-weight:700;color:var(--mauve-dark);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:6px 12px;font-size:16px;line-height:1.25}
   .quote blockquote{margin:0;font-size:18px;line-height:1.6;color:var(--ink);white-space:pre-line}
+  .quote blockquote{max-height:330px;overflow-y:auto;padding-right:10px;scrollbar-width:thin;scrollbar-color:rgba(135,73,94,.4) transparent}
+  .quote blockquote::-webkit-scrollbar{width:6px}
+  .quote blockquote::-webkit-scrollbar-thumb{background:rgba(135,73,94,.4);border-radius:6px}
+  .quote blockquote.rola:not(.fim){-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
   .quote blockquote::before{content:"\201C";display:block;font-family:var(--serif);color:var(--pink);font-size:64px;line-height:.6;height:28px}
   .quote .who{margin:14px 0 0;color:var(--mauve-dark);font-weight:700;font-family:var(--serif);font-size:17px}
   .car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
@@ -116,7 +120,7 @@
     .pet-photo img{max-height:340px}
     .pet-photo.recorte{width:100%;max-width:400px;aspect-ratio:4/3}
     .pet-photo:has(.ph){width:180px}
-    .quote blockquote{font-size:17px}
+    .quote blockquote{font-size:17px;max-height:240px}
     .about{grid-template-columns:1fr;text-align:center}
     .about img{max-width:240px;margin:0 auto}
     .cta{width:100%;text-align:center}
@@ -288,6 +292,7 @@
       var track = document.getElementById("quotes");
       var dots = document.getElementById("car-dots");
       var slides = [];
+      var textos = [];
       lista.forEach(function (d) {
         if (!d || !d.texto) return;
         var fig = document.createElement("figure"); fig.className = "quote";
@@ -309,6 +314,7 @@
         var bq = document.createElement("blockquote"); bq.textContent = String(d.texto).trim();
         var who = document.createElement("p"); who.className = "who"; who.textContent = d.nome ? "— " + d.nome : "";
         body.appendChild(bq); body.appendChild(who);
+        bq.tabIndex = 0; textos.push(bq);
         fig.appendChild(col); fig.appendChild(body);
         track.appendChild(fig);
         slides.push({ el: fig, len: d.texto.length });
@@ -359,6 +365,10 @@
         if (e.key === "ArrowRight") { e.preventDefault(); ir(atual + 1); }
         if (e.key === "ArrowLeft") { e.preventDefault(); ir(atual - 1); }
       });
+      function rola() { textos.forEach(function (t) { t.classList.toggle("rola", t.scrollHeight > t.clientHeight + 4); t.classList.toggle("fim", t.scrollTop + t.clientHeight >= t.scrollHeight - 4); }); }
+      var lerT;
+      textos.forEach(function (t) { t.addEventListener("scroll", function () { rola(); pausar(); clearTimeout(lerT); lerT = setTimeout(seguir, 8000); }, { passive: true }); });
+      window.addEventListener("resize", rola); rola(); setTimeout(rola, 1500);
       if (slides.length < 2) document.querySelector(".car-nav").hidden = true;
       marcar(0); reiniciar();
     })
