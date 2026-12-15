@@ -1,6 +1,6 @@
 # Ebooks gratuitos · Dra. Jennifer Aragão
 
-Páginas de captura publicadas no Netlify (deploy automático a cada push na branch `main`).
+Páginas publicadas no Netlify (site `jenniferaragao-vet`). Deploy automático só a cada push na branch `main`: veja "Publicação em lotes" abaixo.
 
 - `/a-selva-em-casa/` — A selva em casa (enriquecimento ambiental felino). Em stand by desde 14/12/2026: sem link no site, endereço principal não aponta mais para ela.
 - `/servicos/` — página de apresentação, servida também no endereço principal (`/`, rewrite no netlify.toml) (serviços, como funciona a consulta em casa, sobre). Depoimentos aprovados entram em `servicos/depoimentos.json`; lista vazia esconde a seção.
@@ -10,3 +10,17 @@ Contatos: Supabase `dra-jennifer-marketing`, tabela `public.leads` (o site só c
 PDFs: Supabase Storage, bucket público `ebooks`.
 
 Novo ebook = nova pasta `/<slug>/` com `index.html` e `img/`, mudando `CFG.ebook` e `CFG.pdfUrl`.
+
+## Publicação em lotes (economia de créditos do Netlify)
+
+- O Netlify publica a branch **`main`** (produção). Deploy previews de pull request estão desligados. A única branch deploy mantida é `previa` (prévia de posts), que só gera build quando recebe push.
+- O trabalho do dia a dia vai para a branch **`dev`**, que não gera build. Pode ter quantos commits forem precisos.
+- Para publicar um lote: merge de `dev` em `main` (um merge = um build).
+  ```bash
+  git checkout main && git pull
+  git merge --no-ff dev -m "Lote: <resumo>"
+  git push origin main
+  git checkout dev && git merge main && git push origin dev
+  ```
+- Commit em `main` que não precisa ir ao ar (só documentação): colocar `[skip netlify]` na mensagem.
+- Antes de editar, partir da `dev` atualizada (o Duet e outras conversas também mexem neste repositório).
