@@ -491,6 +491,12 @@ function petHTML(u){
       <div class="err">Selecione a espécie.</div>
     </div>
 
+    <div class="field c6">
+      <span class="lbl">O que o animal vai fazer? <span class="req">*</span><span class="hint">Pode marcar os dois.</span></span>
+      <div class="choices">${checks("servicos", ["Consulta", "Vacina"])}</div>
+      <div class="err">Marque consulta, vacina ou os dois.</div>
+    </div>
+
     <div class="field c6 ret-only">
       <label class="lbl" for="motivo_${u}">Motivo do retorno <span class="hint" style="display:inline">(opcional)</span></label>
       <textarea id="motivo_${u}" data-k="motivo_retorno" maxlength="1000" style="min-height:80px" placeholder="Ex.: reavaliação, resultado de exames, nova queixa…"></textarea>
@@ -754,6 +760,7 @@ function validar(){
     const q = k => $(`[data-k="${k}"]`, pet);
     const marcado = k => $(`[data-k="${k}"]:checked`, pet);
     chk(q("nome"), !q("nome").value.trim());
+    chk(q("servicos"), !marcado("servicos"));
     if (retorno) return;
     ["especie", "cor", "historico"].forEach(k => chk(q(k), !q(k).value.trim()));
     chk(q("idade"), q("idade").value === "" || +q("idade").value < 0);
@@ -788,10 +795,11 @@ function coletar(){
   const pets = $$(".pet").map(pet => {
     const q = k => ($(`[data-k="${k}"]`, pet)?.value || "").trim();
     const marcado = k => $(`[data-k="${k}"]:checked`, pet)?.value || "";
-    if (retorno) return { nome: q("nome"), motivo_retorno: q("motivo_retorno") };
+    const servicos = $$('[data-k="servicos"]:checked', pet).map(i => i.value);
+    if (retorno) return { nome: q("nome"), servicos, motivo_retorno: q("motivo_retorno") };
     const foto = petFotos[pet.dataset.pet];
     return {
-      nome: q("nome"), especie: q("especie"),
+      nome: q("nome"), especie: q("especie"), servicos,
       idade: `${q("idade")} ${q("idade_unidade")}`,
       raca: q("raca"), cor: q("cor"),
       castrado: marcado("castrado"),
