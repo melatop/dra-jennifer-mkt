@@ -3,7 +3,7 @@
 Páginas publicadas no Netlify (site `jenniferaragao-vet`). Deploy automático só a cada push na branch `main`: veja "Publicação em lotes" abaixo.
 
 - `/a-selva-em-casa/` — A selva em casa (enriquecimento ambiental felino). Em stand by desde 14/12/2026: sem link no site, endereço principal não aponta mais para ela.
-- `/servicos/` — página de apresentação, servida também no endereço principal (`/`, rewrite no netlify.toml) (serviços, como funciona a consulta em casa, sobre). Depoimentos aprovados entram em `servicos/depoimentos.json`; lista vazia esconde a seção.
+- `/servicos/` — página de apresentação, servida também no endereço principal (`/`, rewrite no netlify.toml) (serviços, como funciona a consulta em casa, sobre). Depoimentos: o carrossel lê a planilha "Depoimentos" (conta adminspatas) pelo Apps Script (`?action=depoimentos`), só linhas "Publicado" com autorização; publicar um depoimento é marcar "Publicado" na planilha, sem deploy. `servicos/depoimentos.json` é a cópia reserva usada se o script falhar (sincronizada com a planilha em 22/12/2026, 12 depoimentos).
 - `/atendimento-domiciliar/` — pedido de atendimento domiciliar (formulário ligado ao Google Agenda via Apps Script; fonte de verdade e README completo no projeto "Dra Jennifer", pasta site-domiciliar/)
 
 Contatos: Supabase `dra-jennifer-marketing`, tabela `public.leads` (o site só consegue inserir).
