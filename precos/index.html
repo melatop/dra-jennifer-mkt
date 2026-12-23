@@ -32,7 +32,9 @@
   :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
   [hidden]{display:none !important}
   .wrap{max-width:640px;margin:0 auto;padding:0 20px}
-  main{padding:32px 0 64px}
+  main{padding:16px 0 64px}
+  .volta{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--mauve);font-weight:700;text-decoration:none}
+  .volta:hover{text-decoration:underline}
   h1{font-size:clamp(28px,5vw,38px);color:var(--mauve-dark);text-align:center}
   .lead{color:var(--muted);text-align:center;margin:10px auto 24px;font-size:19px}
   .sim{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 34px rgba(109,46,70,.10)}
@@ -93,14 +95,9 @@ src="https://www.facebook.com/tr?id=2134979957168594&ev=PageView&noscript=1"
 /></noscript>
 
 
-<nav class="abas" aria-label="Páginas do site">
-  <a href="/">Início</a>
-  <a href="/precos/" aria-current="page">Preços</a>
-  <a href="/atendimento-domiciliar/">Agendar</a>
-</nav>
-
 <main>
   <div class="wrap">
+    <a class="volta" href="/">← Voltar para o site</a>
     <h1>Quanto custa a consulta em casa</h1>
     <p class="lead">Escolha o tipo de atendimento e veja o valor.</p>
     <div class="sim">

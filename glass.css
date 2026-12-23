@@ -107,11 +107,3 @@ footer{background:rgba(109,46,70,.94) !important;-webkit-backdrop-filter:blur(12
 @media (max-width:700px){
   footer, p.foot{padding-bottom:88px !important}
 }
-
-/* Abas do site (Início, Preços, Agendar) */
-.abas{display:flex;justify-content:center;gap:6px;padding:12px 12px 0}
-.abas a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;color:#6D2E46;font-weight:700;font-size:16px;text-decoration:none}
-.abas a:hover{background:rgba(255,255,255,.7)}
-.abas a:focus-visible{outline:3px solid #3F7780;outline-offset:2px}
-.abas a[aria-current=page]{background:#fff;border-color:rgba(135,73,94,.25);box-shadow:0 4px 14px rgba(109,46,70,.10)}
-.abas:has(+ .hero){background:rgba(255,255,255,.62)}
