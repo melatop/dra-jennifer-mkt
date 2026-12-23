@@ -9,7 +9,7 @@ Páginas publicadas no Netlify (site `jenniferaragao-vet`). Deploy automático s
 Contatos: Supabase `dra-jennifer-marketing`, tabela `public.leads` (o site só consegue inserir).
 PDFs: Supabase Storage, bucket público `ebooks`.
 
-Pixel da Meta (ID 2134979957168594): em `/servicos/` (e `/`), `/atendimento-domiciliar/`, `/depoimentos/` e `/a-selva-em-casa/`. Registra PageView; no ebook, também `Lead` quando o cadastro é concluído. O `autoConfig` fica `false` de propósito, para não coletar cliques e botões nas páginas com formulário. Manter desligada a correspondência avançada automática no Gerenciador de Eventos. A página de privacidade descreve esse uso.
+Pixel da Meta (ID 2134979957168594): em `/servicos/` (e `/`), `/atendimento-domiciliar/`, `/depoimentos/` e `/a-selva-em-casa/`. Registra PageView; no ebook, também `Lead` quando o cadastro é concluído; no agendamento, também `Schedule` quando o pedido é aceito pelo Apps Script (sem dados do formulário). O `autoConfig` fica `false` de propósito, para não coletar cliques e botões nas páginas com formulário. Manter desligada a correspondência avançada automática no Gerenciador de Eventos. A página de privacidade descreve esse uso.
 
 Novo ebook = nova pasta `/<slug>/` com `index.html` e `img/`, mudando `CFG.ebook` e `CFG.pdfUrl` (o Pixel vai junto ao copiar uma página existente).
 
