@@ -853,6 +853,8 @@ form.addEventListener("submit", async e => {
       const r = await fetch(CONFIG.ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(dados) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || "Falha no envio");
+      // Pixel da Meta: só avisa que houve um pedido, sem nenhum dado do formulário
+      try{ if (window.fbq) fbq("track", "Schedule"); }catch(_){}
     } else {
       console.log("[demo] payload:", JSON.stringify({ ...dados, pets: dados.pets.map(p => ({ ...p, foto: p.foto ? `(${Math.round(p.foto.base64.length*0.75/1024)} KB)` : null })) }));
       await new Promise(r => setTimeout(r, 600));
