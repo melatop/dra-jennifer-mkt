@@ -4,12 +4,13 @@ Páginas publicadas no Netlify (site `jenniferaragao-vet`). Deploy automático s
 
 - `/a-selva-em-casa/` — A selva em casa (enriquecimento ambiental felino). Em stand by desde 14/12/2026: sem link no site, endereço principal não aponta mais para ela.
 - `/servicos/` — página de apresentação, servida também no endereço principal (`/`, rewrite no netlify.toml) (serviços, como funciona a consulta em casa, sobre). Depoimentos aprovados entram em `servicos/depoimentos.json`; lista vazia esconde a seção.
+- `/precos/` — valores da consulta em casa. O cliente escolhe Consulta (só animais, deslocamento incluso) ou Retorno (taxa de deslocamento pelo CEP). Para reajustar, mude `CONSULTA` e `TAXA` no script da página; o painel interno para simular e aprovar é https://claude.ai/artifact/XwAmLxrHTpFj5eXa3SC2PK. O botão leva a simulação para o formulário por `sessionStorage` (`simulacao`).
 - `/atendimento-domiciliar/` — pedido de atendimento domiciliar (formulário ligado ao Google Agenda via Apps Script; fonte de verdade e README completo no projeto "Dra Jennifer", pasta site-domiciliar/)
 
 Contatos: Supabase `dra-jennifer-marketing`, tabela `public.leads` (o site só consegue inserir).
 PDFs: Supabase Storage, bucket público `ebooks`.
 
-Pixel da Meta (ID 2134979957168594): em `/servicos/` (e `/`), `/atendimento-domiciliar/`, `/depoimentos/` e `/a-selva-em-casa/`. Registra PageView; no ebook, também `Lead` quando o cadastro é concluído; no agendamento, também `Schedule` quando o pedido é aceito pelo Apps Script (sem dados do formulário). O `autoConfig` fica `false` de propósito, para não coletar cliques e botões nas páginas com formulário. Manter desligada a correspondência avançada automática no Gerenciador de Eventos. A página de privacidade descreve esse uso.
+Pixel da Meta (ID 2134979957168594): em `/servicos/` (e `/`), `/precos/`, `/atendimento-domiciliar/`, `/depoimentos/` e `/a-selva-em-casa/`. Registra PageView; no ebook, também `Lead` quando o cadastro é concluído; no agendamento, também `Schedule` quando o pedido é aceito pelo Apps Script (sem dados do formulário). O `autoConfig` fica `false` de propósito, para não coletar cliques e botões nas páginas com formulário. Manter desligada a correspondência avançada automática no Gerenciador de Eventos. A página de privacidade descreve esse uso.
 
 Novo ebook = nova pasta `/<slug>/` com `index.html` e `img/`, mudando `CFG.ebook` e `CFG.pdfUrl` (o Pixel vai junto ao copiar uma página existente).
 
