@@ -316,9 +316,11 @@ src="https://www.facebook.com/tr?id=2134979957168594&ev=PageView&noscript=1"
   }
   // Fotos que ficam recortadas no site (pedido do Pedro, 15/12): Paçoca e Blue.
   var RECORTE = {
-    "Ana|Paçoca": "/servicos/fotos/pacoca-recorte.jpg?v=3",
+    "Ana|Paçoca": "/servicos/fotos/pacoca-recorte.jpg?v=4",
     "Juliana|Blue": "/servicos/fotos/blue-recorte.jpg"
   };
+  // Ponto da foto que fica visível quando o cartão corta (celular): Paçoca com o menino no alto.
+  var FOCO = { "Ana|Paçoca": "50% 20%" };
   daPlanilha().catch(fixa)
     .then(function (lista) {
       if (!Array.isArray(lista) || !lista.length) return;
@@ -335,6 +337,8 @@ src="https://www.facebook.com/tr?id=2134979957168594&ev=PageView&noscript=1"
           var img = document.createElement("img");
           var rec = RECORTE[(d.nome || "") + "|" + (d.pets || "")];
           if (rec) ph.classList.add("recorte");
+          var foco = FOCO[(d.nome || "") + "|" + (d.pets || "")];
+          if (foco) img.style.objectPosition = foco;
           img.src = rec || d.foto; img.alt = d.pets ? "Foto de " + d.pets : "Foto do pet"; img.loading = "lazy";
           ph.appendChild(img);
         } else {
