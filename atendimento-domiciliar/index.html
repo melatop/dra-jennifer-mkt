@@ -48,7 +48,8 @@
   .intro h2{font-size:30px;color:var(--mauve-dark)}
   .intro p{color:var(--muted);margin:8px 0 0}
   fieldset{border:1px solid var(--line);background:var(--white);border-radius:var(--radius);padding:24px 22px 8px;margin:0 0 20px}
-  legend{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--teal-dark);padding:0 8px;margin-left:-8px}
+  legend{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--teal-dark);padding:0;margin:0 0 14px;float:left;width:100%} /* float: tira o título de cima da borda e põe dentro da caixa */
+  legend + *{clear:both}
   .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0 16px}
   .c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
   .field{margin-bottom:18px}
@@ -278,6 +279,7 @@ src="https://www.facebook.com/tr?id=2134979957168594&ev=PageView&noscript=1"
             <label class="lbl" for="cep">CEP <span class="req">*</span></label>
             <input type="text" id="cep" name="cep" inputmode="numeric" placeholder="00000-000" maxlength="9" required autocomplete="postal-code">
             <div class="err">CEP inválido.</div>
+            <span class="hint below" id="cepStatus" role="status" aria-live="polite">Preenche rua, bairro e cidade automaticamente.</span>
           </div>
           <div class="field c4">
             <label class="lbl" for="rua">Rua / Avenida <span class="req">*</span></label>
@@ -428,19 +430,53 @@ $("#cep").addEventListener("input", e => {
   let v = onlyDigits(e.target.value).slice(0,8);
   e.target.value = v.length > 5 ? v.slice(0,5) + "-" + v.slice(5) : v;
   if (v.length === 8) buscaCep(v);
+  else { cepAtual = ""; cepStatus(CEP_DICA); }
 });
 
-async function buscaCep(cep){
+/* Busca o endereço no ViaCEP e, se ele falhar, na BrasilAPI */
+const CEP_DICA = $("#cepStatus").textContent;
+let cepAtual = "";
+const cepAuto = {}; // último valor preenchido pela busca em cada campo
+function cepStatus(txt){ $("#cepStatus").textContent = txt; }
+
+async function getJson(url){
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
   try{
-    const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
-    const j = await r.json();
-    if (j.erro) return;
-    if (j.logradouro) $("#rua").value = j.logradouro;
-    if (j.bairro) $("#bairro").value = j.bairro;
-    if (j.localidade) $("#cidade").value = `${j.localidade}/${j.uf}`;
-    ["rua","bairro","cidade"].forEach(id => clearErr($("#"+id)));
-    if (document.activeElement === $("#cep")) $("#numero").focus();
-  }catch(_){ /* sem internet ou ViaCEP fora: preenchimento manual */ }
+    const r = await fetch(url, { signal: ctl.signal });
+    if (r.status === 404) return null; // CEP não existe
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function consultaCep(cep){
+  try{
+    const j = await getJson(`https://viacep.com.br/ws/${cep}/json/`);
+    if (j && !j.erro) return { rua: j.logradouro, bairro: j.bairro, cidade: j.localidade, uf: j.uf };
+  }catch(_){ /* ViaCEP fora: tenta a BrasilAPI */ }
+  const j = await getJson(`https://brasilapi.com.br/api/cep/v1/${cep}`);
+  return j && { rua: j.street, bairro: j.neighborhood, cidade: j.city, uf: j.state };
+}
+
+async function buscaCep(cep){
+  if (cep === cepAtual) return;
+  cepAtual = cep;
+  cepStatus("Buscando endereço…");
+  let e;
+  try{ e = await consultaCep(cep); }
+  catch(_){
+    e = undefined; // as duas buscas falharam
+  }
+  if (cep !== cepAtual) return; // o CEP mudou durante a busca
+  const novo = e ? { rua: e.rua, bairro: e.bairro, cidade: e.cidade && `${e.cidade}/${e.uf}` } : {};
+  ["rua","bairro","cidade"].forEach(id => {
+    const el = $("#"+id);
+    if (novo[id]) { el.value = cepAuto[id] = novo[id]; clearErr(el); }
+    else if (el.value && el.value === cepAuto[id]) el.value = cepAuto[id] = ""; // sobra do CEP anterior
+  });
+  if (e === undefined){ cepAtual = ""; return cepStatus("Não foi possível buscar agora. Preencha o endereço abaixo."); }
+  if (!e) return cepStatus("CEP não encontrado. Confira o número ou preencha o endereço abaixo.");
+  cepStatus(novo.rua ? "Endereço preenchido. Confira e informe o número." : "CEP sem rua definida. Complete o endereço abaixo.");
+  if (document.activeElement === $("#cep")) $(novo.rua ? "#numero" : "#rua").focus();
 }
 
 /* ---------------- Validações ---------------- */
