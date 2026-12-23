@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preços da consulta em casa · Dra. Jennifer Aragão · Médica veterinária</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://jenniferaragao-vet.netlify.app/precos/">
+<meta name="description" content="Veja quanto custa a consulta veterinária em casa para gatos e cães com a Dra. Jennifer Aragão, em Belo Horizonte e Contagem.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Preços da consulta em casa · Dra. Jennifer Aragão">
+<meta property="og:description" content="Informe quantos animais serão atendidos e veja o valor da consulta em casa.">
+<meta property="og:image" content="https://jenniferaragao-vet.netlify.app/servicos/dra.jpg">
+<meta property="og:url" content="https://jenniferaragao-vet.netlify.app/precos/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --mauve:#87495E; --mauve-dark:#6D2E46; --teal:#5897A0; --teal-dark:#336872;
+    --ink:#2D2D2D; --muted:#6B6468; --line:#E8DCE1;
+    --tint-pink:#FAEEF3; --tint-teal:#F0F8F9; --bg:#FCF9FA; --white:#fff; --radius:14px;
+    --serif: Cambria, Caladea, "Iowan Old Style", Georgia, serif;
+    --sans: Calibri, Carlito, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.5;color:var(--ink);background:var(--bg)}
+  h1{font-family:var(--serif);font-weight:700;line-height:1.2;margin:0}
+  p{margin:0}
+  button,input{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  [hidden]{display:none !important}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
+  main{padding:32px 0 64px}
+  h1{font-size:clamp(28px,5vw,38px);color:var(--mauve-dark);text-align:center}
+  .lead{color:var(--muted);text-align:center;margin:10px auto 24px;font-size:19px}
+  .sim{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 34px rgba(109,46,70,.10)}
+  .in{padding:22px 22px 18px}
+  .tipo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .tipo label{position:relative;cursor:pointer}
+  .tipo input{position:absolute;opacity:0;width:1px;height:1px}
+  .tipo span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #D9CDD2;border-radius:999px;font-size:18px}
+  .tipo input:checked + span{background:var(--tint-teal);border-color:var(--teal);color:var(--teal-dark);font-weight:700}
+  .tipo input:focus-visible + span{outline:3px solid var(--teal);outline-offset:2px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+  .row + .row{border-top:1px solid var(--line)}
+  .row b{font-size:18px}
+  .step{display:flex;align-items:center;gap:6px}
+  .step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--teal);background:var(--tint-teal);color:var(--teal-dark);font-size:24px;line-height:1;cursor:pointer}
+  .step button:disabled{opacity:.35;cursor:default}
+  .step output{width:36px;text-align:center;font-size:21px;font-weight:700}
+  .cep{display:block;font-weight:700;margin:16px 0 6px}
+  #cep{width:100%;font-size:20px;border:1.5px solid #D9CDD2;border-radius:10px;padding:10px 13px}
+  #cep:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(88,151,160,.2)}
+  .hint{color:var(--muted);font-size:15px;margin-top:6px}
+  #hint{min-height:1.5em}
+  .out{background:var(--tint-pink);border-top:1px solid var(--line);padding:22px}
+  .total{font:700 46px/1.05 var(--serif);color:var(--mauve-dark);font-variant-numeric:tabular-nums}
+  .sub{color:var(--mauve-dark);font-weight:700;margin-top:4px}
+  .notas{font-size:15px;margin-top:6px}
+  .lines{list-style:none;margin:16px 0 0;padding:0}
+  .lines li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid #EBD5DE;font-variant-numeric:tabular-nums}
+  .lines span:last-child{white-space:nowrap}
+  .vac{background:#fff;border:1px solid #EBD5DE;border-radius:10px;padding:12px 14px;margin:16px 0;font-size:16px}
+  .vac b{display:block;color:var(--mauve-dark)}
+  .cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:999px;background:var(--mauve);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+  .cta:hover{background:var(--mauve-dark)}
+  .fine{font-size:15px;color:var(--muted);margin-top:12px}
+  footer{background:var(--mauve-dark);color:#F3E6EB;padding:28px 20px;text-align:center;font-size:15px}
+  footer a{color:#fff;font-weight:700;text-decoration:none}
+</style>
+<link rel="stylesheet" href="/glass.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '2134979957168594'); // sem coleta automática de cliques e botões: os formulários têm dados pessoais
+fbq('init', '2134979957168594');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2134979957168594&ev=PageView&noscript=1"
+/></noscript>
+
+
+<nav class="abas" aria-label="Páginas do site">
+  <a href="/">Início</a>
+  <a href="/precos/" aria-current="page">Preços</a>
+  <a href="/atendimento-domiciliar/">Agendar</a>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>Quanto custa a consulta em casa</h1>
+    <p class="lead">Escolha o tipo de atendimento e veja o valor.</p>
+    <div class="sim">
+      <div class="in">
+        <div class="tipo" role="radiogroup" aria-label="Tipo de atendimento">
+          <label><input type="radio" name="tipo" id="t-consulta" value="consulta" checked><span>Consulta</span></label>
+          <label><input type="radio" name="tipo" id="t-retorno" value="retorno"><span>Retorno</span></label>
+        </div>
+        <div id="bAnimais">
+          <div class="row"><b id="lg">Gatos</b><div class="step" role="group" aria-labelledby="lg"><button type="button" data-k="g" data-d="-1" aria-label="Menos um gato">−</button><output id="ng">1</output><button type="button" data-k="g" data-d="1" aria-label="Mais um gato">+</button></div></div>
+          <div class="row"><b id="lc">Cachorros</b><div class="step" role="group" aria-labelledby="lc"><button type="button" data-k="c" data-d="-1" aria-label="Menos um cachorro">−</button><output id="nc">0</output><button type="button" data-k="c" data-d="1" aria-label="Mais um cachorro">+</button></div></div>
+          <p class="hint" id="hintA" role="status"></p>
+        </div>
+        <div id="bCep" hidden>
+          <p class="hint">Retorno é a continuação de uma consulta já feita, combinada com a Dra. Jennifer. No retorno, é cobrada uma taxa de deslocamento.</p>
+          <label class="cep" for="cep">CEP do atendimento</label>
+          <input id="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+          <p class="hint" id="hint" role="status"></p>
+        </div>
+      </div>
+      <div class="out">
+        <div aria-live="polite"><p class="total" id="total">R$ 300</p><p class="sub" id="sub">deslocamento incluso* em BH e Contagem**</p></div>
+        <p class="notas" id="notas">* Em retornos e vacinas, é cobrada uma taxa de deslocamento.<br>** Em um raio de até 20 km.</p>
+        <ul class="lines" id="lines" hidden></ul>
+        <p class="vac"><b>Vacinas precisam de orçamento.</b> Elas não entram neste valor. Marque “Vacina” no pedido e a Dra. Jennifer envia o orçamento pelo WhatsApp antes da visita.</p>
+        <a class="cta" id="cta" href="/atendimento-domiciliar/#agendar">Solicitar atendimento</a>
+        <p class="fine">Exames e medicamentos são cobrados à parte. A Dra. Jennifer confirma o valor pelo WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Dra. Jennifer Aragão · Médica veterinária · CRMV: 18.637<br>
+    Belo Horizonte e região · <a href="https://instagram.com/jenniferaragao.vet" target="_blank" rel="noopener">@jenniferaragao.vet</a> · <a href="/privacidade/">Privacidade</a>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   PREÇOS (em reais). Para reajustar, mude aqui.
+   - CONSULTA: com gato, o primeiro gato paga cheio e todos os cachorros são adicionais.
+   - TAXA: deslocamento do retorno, por região. null = "A consultar".
+   Painel interno para simular e aprovar reajustes: ver README.
+   ===================================================================== */
+const CONSULTA = { gato: 300, gatoAdicional: 250, cachorro: 200, cachorroAdicional: 170 };
+const TAXA = {
+  cs: ["Centro-Sul", 40], le: ["Leste", 50], ne: ["Nordeste", 50], pa: ["Pampulha", 50],
+  oe: ["Oeste", 30], no: ["Noroeste", 40], ba: ["Barreiro", 30], nt: ["Norte", 60], vn: ["Venda Nova", 60],
+  contagem: ["Contagem", 30], novaContagem: ["Nova Contagem", 60], outras: ["Outras cidades", null]
+};
+const MAX = 6; // mesmo limite do formulário
+
+/* Bairros de BH por regional da prefeitura: nome, CEP inicial e final.
+   A região sai do bairro achado na busca de CEP. Os intervalos são a reserva (vale o mais estreito). */
+const BAIRROS = `#cs
+Anchieta 30310210 30310810
+Acaba Mundo 30315280 30315342
+Barro Preto 30110064 30191970
+Belvedere 30320150 30331970
+Boa Viagem 30130005 30180909
+Carmo 30310010 30330340
+Centro 30001959 30190971
+Cidade Jardim 30380000 30380220
+Comiteco 30315010 30315970
+Conjunto Santa Maria 30380436 30380900
+Coração de Jesus 30380190 30381959
+Cruzeiro 30310000 30310900
+Estrela 30335170 30335372
+Fazendinha 30250410 30260495
+Funcionários 30110021 30150903
+Lourdes 30110044 30180911
+Luxemburgo 30380280 30380972
+Mangabeiras 30210000 30210999
+Marçola 30220263 30230697
+Nossa Senhora da Conceição 30220421 30250065
+Nossa Senhora de Fátima 30220324 30260497
+Nossa Senhora do Rosário 30260590 30260680
+Santa Lúcia 30320055 30360740
+Santa Rita de Cássia 30330530 30335412
+Santana do Cafezal 30250000 30250400
+Santo Agostinho 30110062 30190924
+Santo Antônio 30330000 30350295
+São Bento 30350320 30360999
+São Lucas 30240020 30260490
+São Pedro 30330000 30330432
+Savassi 30112000 30150905
+Serra 30210000 30240250
+Sion 30310000 30320140
+Vila Paris 30380650 30380790
+Barragem Santa Lúcia 30335000 30335840
+#le
+Alto Vera Cruz 30285139 30290021
+Baleia 30285384 30285710
+Boa Vista 31050000 31070480
+Caetano Furquim 31050165 31050352
+Casa Branca 31050010 31050260
+Cidade Jardim Taquaril 30285655 30285810
+Colégio Batista 31110000 31110400
+Cônego Pinheiro 30270132 30270338
+Conjunto Taquaril 30285471 30295610
+Esplanada 30280030 30280530
+Floresta 31010000 31015999
+Granja de Freitas 30285220 30286160
+Horto 31015010 31060130
+Horto Florestal 31035000 31035970
+Jardim Pirineus 30285610 30285738
+Mariano de Abreu 31050300 31050490
+Nova Vista 31070005 31070310
+Paraíso 30260500 30270480
+Pompéia 30270385 30285280
+Sagrada Família 31030010 31035590
+Santa Efigênia 30240000 30270970
+Santa Inês 31060090 31080970
+Santa Tereza 31010000 31015142
+São Geraldo 31050175 31060570
+Saudade 30285020 30285680
+Taquaril 30290000 30295269
+Vera Cruz 30285080 30285750
+#ne
+Acaiaca 31990365 31998452
+Belmonte 31870010 31870750
+Boa Esperança 31985332 31985650
+Cachoeirinha 31130020 31210800
+Capitão Eduardo 31998250 31998764
+Cidade Nova 31170010 31170972
+Concórdia 31110580 31130360
+Conjunto Paulo VI 31995162 31998550
+Dom Joaquim 31910000 31920220
+Dom Silvério 31960000 31985634
+Eymard 31910160 31930722
+Fernão Dias 31910000 31920380
+Goiânia 31950000 31970105
+Graça 31140000 31140210
+Ipê 31930010 31930310
+Ipiranga 31140560 31161959
+Jardim Vitória 31970010 31975970
+Maria Goretti 31910770 31930820
+Maria Virgínia 31155310 31155780
+Nazaré 31985420 31990450
+Nova Floresta 31140090 31140600
+Ouro Minas 31870000 31870560
+Palmares 31155420 31160670
+Paulo VI 31990606 31995970
+Penha 31920180 31920340
+Pirajá 31910300 31930730
+Pousada Santo Antônio 31970170 31970655
+Renascença 31130070 31160050
+Ribeiro de Abreu 31870480 31872810
+Santa Cruz 31130780 31155300
+São Gabriel 31980000 31985570
+São Marcos 31910390 31930830
+São Paulo 31910000 31910972
+Silveira 31140350 31140670
+Três Marias 31985600 31985640
+União 31160280 31170820
+Vista do Sol 31990460 31990605
+Vitória 31970650 31970754
+#no
+Alto Caiçaras 30750220 30775510
+Alto dos Pinheiros 30530070 30535120
+Álvaro Camargos 30860000 30860160
+Aparecida 31230250 31250820
+Bom Jesus 31230440 31235000
+Bonfim 31210100 31210820
+Caiçara-Adelaide 30720520 30770420
+Caiçaras 30750585 30775999
+Califórnia 30850010 30855970
+Carlos Prates 30710010 30770000
+Conjunto Jardim Filadélfia 30860180 30870405
+Coqueiros 30880390 30881230
+Coração Eucarístico 30535430 30535970
+Dom Bosco 30830010 30850800
+Dom Cabral 30530010 30535910
+Ermelinda 31250180 31250692
+Glória 30830150 30880280
+Inconfidência 30820180 30820971
+Jardim Montanhês 30720550 30750970
+João Pinheiro 30530000 30530570
+Lagoinha 31110430 31210790
+Minas Brasil 30535640 30535999
+Monsenhor Messias 30720460 30770270
+Nova Cachoeirinha 31230240 31250651
+Nova Esperança 31230285 31250971
+Novo Glória 30860330 30881520
+Padre Eustáquio 30720000 30730660
+Pindorama 30865000 30880610
+Santo André 31210490 31230800
+São Cristóvão 31110430 31230900
+São Salvador 30881060 30882959
+Senhor dos Passos 31210280 31210670
+Sumaré 31250175 31250920
+#oe
+Alpes 30451660 30451750
+Alto Barroca 30431001 30431234
+Ambrosina 30421073 30421337
+Barroca 30430540 30431970
+Betânia 30570000 30590970
+Buritis 30492010 30576959
+Cabana do Pai Tomás 30510215 30514540
+Calafate 30410610 30411973
+Camargos 30520000 30532270
+Cinquentenário 30570000 30570390
+Estoril 30450970 30494970
+Estrela do Oriente 30580040 30580380
+Gameleira 30480760 30550390
+Grajaú 30430320 30431259
+Gutierrez 30430000 30441970
+Havaí 30550000 30575050
+Jardim América 30421340 30455340
+Jardinópolis 30510470 30532300
+Leonina 30440620 30451655
+Madre Gertrudes 30512100 30520012
+Marajó 30555290 30570732
+Morro das Pedras 30440310 30450110
+Nova Cintra 30516020 30516970
+Nova Gameleira 30510063 30516469
+Nova Granada 30431262 30431425
+Nova Suíssa 30411972 30421970
+Palmeiras 30570740 30580030
+Parque São José 30570470 30570575
+Prado 30410000 30411971
+Salgado Filho 30421709 30550812
+Santa Maria 30525000 30525510
+São Jorge 30451021 30451337
+Ventosa 30550000 30570253
+Vista Alegre 30510402 30518350
+#ba
+Águas Claras 30670700 30673160
+Araguaia 30620130 30624030
+Bairro das Indústrias I 30610000 30610830
+Barreiro 30640000 30647970
+Bonsucesso 30620620 30622900
+Brasil Industrial 30626000 30626460
+Cardoso 30626280 30626730
+Castanheira 30668000 30670100
+Diamante 30626002 30660740
+Flávio Marques Lisboa 30620470 30624420
+Independência 30666500 30672776
+Itaipu 30662500 30692620
+Jatobá 30692290 30692971
+Lindéia 30690000 30692440
+Mangueiras 30666230 30666472
+Milionários 30620000 30620820
+Mineirão 30672250 30672970
+Miramar 30642510 30644160
+Olaria 30660080 30660680
+Olhos d'Água 30390003 30390590
+Petrópolis 30664240 30668700
+Pilar 30390000 30390310
+Santa Cruz (Barreiro) 30644180 30644400
+Santa Helena 30642070 30644000
+Santa Margarida 30640160 30640340
+Teixeira Dias 30640580 30644340
+Tirol 30660000 30692665
+Vale do Jatobá 30664010 30668540
+Vila Cemig 30624210 30624455
+Vila Pinho 30670050 30670360
+#pa
+Aeroporto 31270380 31270970
+Alípio de Melo 30820560 30840970
+Bandeirantes 31340310 31365770
+Braúnas 31365470 31370970
+Castelo 30840320 31330970
+Confisco 31360390 31360770
+Dona Clara 31255840 31260600
+Engenho Nogueira 31310260 31320610
+Garças 31370000 31545320
+Indaiá 31270020 31277970
+Itapoã 31710000 31710971
+Itatiaia 31360270 31370600
+Jaraguá 31255820 31270870
+Jardim Alvorada 30810000 30810740
+Jardim Atlântico 31550000 31555999
+Jardim São José 30820000 30840736
+Liberdade 31270160 31271959
+Manacás 30840550 30840750
+Ouro Preto 31310110 31340210
+Paquetá 31330000 31340300
+Santa Amélia 31550040 31560970
+Santa Branca 31560050 31565520
+Santa Mônica 31520350 31565363
+Santa Rosa 31255490 31260590
+Santa Terezinha 31350000 31365270
+São Francisco 31250810 31255270
+São José 31270901 31275971
+São Luiz 31270670 31310220
+Serrano 30881490 30882970
+Suzana 31260400 31260580
+Trevo 31370110 31545340
+Universitário 31255290 31270850
+Urca 31360290 31360380
+Pampulha 31270330 31310250
+#nt
+Aarão Reis 31812130 31814710
+Campo Alegre 31730000 31730450
+Etelvina Carneiro 31746100 31746165
+Floramar 31742002 31742999
+Frei Leopoldo 31746001 31746079
+Granja Werneck 31846272 31872802
+Guarani 31814620 31840970
+Heliópolis 31741440 31741644
+Jaqueline 31748030 31748520
+Jardim Felicidade 31742400 31742762
+Jardim Guanabara 31741959 31742971
+Juliana 31744490 31744755
+Lajedo 31844380 31846420
+Madri 31744760 31744830
+Maria Teresa 31873000 31873178
+Minaslândia 31810360 31812280
+Monte Azul 31872520 31872780
+Novo Aarão Reis 31845000 31872055
+Planalto 31720000 31730787
+Primeiro de Maio 31810000 31810620
+Providência 31810115 31814630
+São Bernardo 31741245 31741970
+São Gonçalo 31812140 31814450
+São Tomáz 31741002 31741180
+Solimões 31742760 31742815
+Tupi A 31742552 31842600
+Tupi B 31842015 31846050
+Vila Clóris 31744002 31744999
+Zilah Spósito 31748530 31748629
+#vn
+Candelária 31510090 31570262
+Canaã 31749001 31749080
+Cenáculo 31615170 31620190
+Céu Azul 31540260 31585450
+Copacabana 31540510 31550570
+Europa 31615320 31650110
+Jardim dos Comerciários 31630660 31652387
+Jardim Leblon 31540000 31540670
+Lagoa 31575431 31578290
+Lagoinha Leblon 31575010 31575970
+Letícia 31570010 31620670
+Mantiqueira 31640040 31680365
+Maria Helena 31655510 31680435
+Minascaixa 31610290 31615710
+Parque São Pedro 31610040 31610720
+Piratininga 31573000 31573550
+Rio Branco 31530530 31540745
+São João Batista 31510370 31535510
+Serra Verde 31630000 31650590
+Venda Nova 31510000 31660000`;
+
+const $ = id => document.getElementById(id);
+const S = { tipo: "consulta", g: 1, c: 0, cep: "" };
+let busca = { estado: "vazio", regiao: null }, pedido = 0;
+
+const brl = n => "R$ " + n.toLocaleString("pt-BR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const chave = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\(.*?\)/g, "").replace(/[^a-zA-Z0-9]+/g, " ").trim().toLowerCase();
+
+const faixas = [], porBairro = {};
+{
+  let reg = "";
+  for (const l of BAIRROS.split("\n")) {
+    if (l[0] === "#") { reg = l.slice(1); continue; }
+    const p = l.split(" "), fim = +p.pop(), ini = +p.pop(), nome = p.join(" ");
+    faixas.push([ini, fim, reg]);
+    porBairro[chave(nome)] ??= reg;
+  }
+}
+
+function regiaoPorCep(cep){
+  const n = +cep;
+  if (n < 30000000 || n >= 40000000) return "fora";
+  if (n >= 32050000 && n < 32051000) return "novaContagem";
+  if (n >= 32000000 && n < 32400000) return "contagem";
+  if (n >= 32000000) return "outras";
+  let m = null;
+  for (const f of faixas) if (n >= f[0] && n <= f[1] && (!m || f[1] - f[0] < m[1] - m[0])) m = f;
+  return m ? m[2] : null;
+}
+function regiaoPorEndereco(e, cep){
+  if (e.uf !== "MG") return "fora";
+  const cidade = chave(e.cidade);
+  if (cidade === "contagem") return chave(e.bairro).includes("nova contagem") ? "novaContagem" : regiaoPorCep(cep) === "novaContagem" ? "novaContagem" : "contagem";
+  if (cidade !== "belo horizonte") return "outras";
+  if (/\(barreiro\)/i.test(e.bairro)) return "ba";
+  if (/\(venda nova\)/i.test(e.bairro)) return "vn";
+  if (/\(pampulha\)/i.test(e.bairro)) return "pa";
+  return porBairro[chave(e.bairro)] || regiaoPorCep(cep);
+}
+
+/* Mesma busca do formulário: ViaCEP e, se ele falhar, BrasilAPI */
+async function getJson(url){
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal });
+    if (r.status === 404) return null; // CEP não existe
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function consultaCep(cep){
+  try {
+    const j = await getJson(`https://viacep.com.br/ws/${cep}/json/`);
+    if (j && !j.erro) return { bairro: j.bairro, cidade: j.localidade, uf: j.uf };
+  } catch(_) { /* ViaCEP fora: tenta a BrasilAPI */ }
+  const j = await getJson(`https://brasilapi.com.br/api/cep/v1/${cep}`);
+  return j && { bairro: j.neighborhood, cidade: j.city, uf: j.state };
+}
+async function buscaCep(){
+  const id = ++pedido, cep = S.cep;
+  if (cep.length < 8) { busca = { estado: "vazio", regiao: null }; return draw(); }
+  busca = { estado: "buscando", regiao: null }; draw();
+  let e;
+  try { e = await consultaCep(cep); } catch(_) { /* sem resposta: usa a tabela */ }
+  if (id !== pedido) return; // o CEP mudou durante a busca
+  const r = e === null ? null : e ? regiaoPorEndereco(e, cep) : regiaoPorCep(cep);
+  busca = { estado: r === "fora" ? "fora" : r ? "ok" : "desconhecido", regiao: r === "fora" ? null : r };
+  draw();
+}
+
+function itens(){
+  const L = [], { g, c } = S;
+  if (g) L.push(["Primeiro gato", CONSULTA.gato]);
+  if (g > 1) L.push([(g - 1) + (g > 2 ? " gatos adicionais" : " gato adicional"), (g - 1) * CONSULTA.gatoAdicional]);
+  if (c && !g) L.push(["Primeiro cachorro", CONSULTA.cachorro]);
+  const e = g ? c : c - 1;
+  if (e > 0) L.push([e + (e > 1 ? " cachorros adicionais" : " cachorro adicional"), e * CONSULTA.cachorroAdicional]);
+  return L;
+}
+function draw(){
+  const ret = S.tipo === "retorno";
+  $("bAnimais").hidden = ret; $("bCep").hidden = !ret; $("notas").hidden = ret;
+  $("ng").textContent = S.g; $("nc").textContent = S.c;
+  document.querySelectorAll(".step button").forEach(b => {
+    b.disabled = +b.dataset.d > 0 ? S.g + S.c >= MAX : S[b.dataset.k] < 1 || S.g + S.c <= 1;
+  });
+  $("hintA").textContent = S.g + S.c >= MAX ? "Máximo de 6 animais por visita." : "";
+  const L = ret ? [] : itens();
+  if (!ret) {
+    $("total").textContent = brl(L.reduce((a, x) => a + x[1], 0));
+    $("sub").textContent = "deslocamento incluso* em BH e Contagem**";
+  } else {
+    const { estado, regiao } = busca, [nome, taxa] = TAXA[regiao] || ["", null];
+    $("hint").textContent = {
+      vazio: "Digite os 8 números para ver a taxa.",
+      buscando: "Buscando o CEP…",
+      fora: "Atendemos em Belo Horizonte e região. Confira o CEP.",
+      desconhecido: "CEP não encontrado. Confira os números.",
+      ok: regiao === "contagem" ? "Contagem" : regiao === "novaContagem" ? "Contagem, bairro Nova Contagem" : regiao === "outras" ? "Fora de Belo Horizonte e Contagem" : "Belo Horizonte, região " + nome
+    }[estado];
+    $("total").textContent = estado !== "ok" ? "Informe o CEP" : taxa === null ? "A consultar" : brl(taxa);
+    $("sub").textContent = estado !== "ok" ? "para ver a taxa do retorno" : taxa === null ? "a Dra. Jennifer informa a taxa de deslocamento pelo WhatsApp" : "taxa de deslocamento do retorno";
+  }
+  $("lines").hidden = L.length < 2;
+  $("lines").innerHTML = L.map(x => `<li><span>${x[0]}</span><span>${brl(x[1])}</span></li>`).join("");
+}
+
+document.querySelectorAll(".step button").forEach(b => b.addEventListener("click", () => { S[b.dataset.k] += +b.dataset.d; draw(); }));
+document.querySelectorAll("[name=tipo]").forEach(r => r.addEventListener("change", () => { S.tipo = r.value; draw(); }));
+$("cep").addEventListener("input", e => {
+  const v = e.target.value.replace(/\D/g, "").slice(0, 8);
+  e.target.value = v.length > 5 ? v.slice(0, 5) + "-" + v.slice(5) : v;
+  if (v !== S.cep) { S.cep = v; buscaCep(); }
+});
+/* Leva a simulação para o formulário (sessionStorage: some ao fechar a aba e não vai na URL) */
+$("cta").addEventListener("click", () => {
+  try { sessionStorage.setItem("simulacao", JSON.stringify({ tipo: S.tipo, gatos: S.g, cachorros: S.c, cep: S.cep })); } catch(_) {}
+});
+/* Ao voltar pelo navegador, os campos podem vir preenchidos: sincroniza */
+addEventListener("pageshow", () => {
+  S.tipo = $("t-retorno").checked ? "retorno" : "consulta";
+  const v = $("cep").value.replace(/\D/g, "").slice(0, 8);
+  if (v !== S.cep) { S.cep = v; buscaCep(); }
+  draw();
+});
+draw();
+</script>
+</body>
+</html>

@@ -182,6 +182,12 @@ src="https://www.facebook.com/tr?id=2134979957168594&ev=PageView&noscript=1"
 /></noscript>
 <div class="demo-banner" id="demoBanner">Modo demonstração: o envio ainda não está conectado (os dados não saem do navegador).</div>
 
+<nav class="abas" aria-label="Páginas do site">
+  <a href="/">Início</a>
+  <a href="/precos/">Preços</a>
+  <a href="/atendimento-domiciliar/" aria-current="page">Agendar</a>
+</nav>
+
 <header class="hero">
   <div class="wrap">
     <img class="logo" src="jennifer-aragao.jpg" width="200" height="200" alt="Dra. Jennifer Aragão segurando um gato cinza">
@@ -439,7 +445,7 @@ async function buscaCep(cep){
     if (j.bairro) $("#bairro").value = j.bairro;
     if (j.localidade) $("#cidade").value = `${j.localidade}/${j.uf}`;
     ["rua","bairro","cidade"].forEach(id => clearErr($("#"+id)));
-    $("#numero").focus();
+    if (document.activeElement === $("#cep")) $("#numero").focus();
   }catch(_){ /* sem internet ou ViaCEP fora: preenchimento manual */ }
 }
 
@@ -870,6 +876,23 @@ form.addEventListener("submit", async e => {
     btn.disabled = false; btn.textContent = "Enviar solicitação";
   }
 });
+
+/* ---------------- Simulação feita na página de preços ---------------- */
+{
+  let sim = null;
+  try{ sim = JSON.parse(sessionStorage.getItem("simulacao")); sessionStorage.removeItem("simulacao"); }catch(_){}
+  if (sim){
+    const muda = el => el.dispatchEvent(new Event("change", { bubbles:true }));
+    if (sim.tipo === "retorno"){
+      const r = $('input[name="tipo"][value="retorno"]'); r.checked = true; muda(r);
+      if (/^\d{8}$/.test(sim.cep)){ $("#cep").value = sim.cep; $("#cep").dispatchEvent(new Event("input", { bubbles:true })); }
+    } else {
+      const especies = [...Array(+sim.gatos || 0).fill("Gato"), ...Array(+sim.cachorros || 0).fill("Cachorro")].slice(0, MAX_PETS);
+      while ($$(".pet").length < especies.length) addPet(false);
+      $$(".pet").forEach((p, i) => { const e = $('[data-k="especie"]', p); if (especies[i]){ e.value = especies[i]; muda(e); } });
+    }
+  }
+}
 </script>
 </body>
 </html>
