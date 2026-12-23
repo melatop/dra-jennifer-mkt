@@ -385,6 +385,7 @@
 const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbyXVM3dG5FP7qZFJO7pg25NgoodMpJZpwnmKHNKpy7xzKirVsGlZxiV_UCD6pENn-4A/exec",
   WORK_DAYS: [4,5,6],   // 0=dom ... 6=sáb (quinta, sexta e sábado)
+  EXTRA_DAYS: { until: "2027-01-18", days: [1,2,3,4,5,6] },   // até essa data (inclusive), valem estes dias (férias da PUC)
   MIN_DAYS_AHEAD: 1,           // antecedência mínima (dias)
   START_DATE: "2027-01-04",    // primeiro dia que pode ser escolhido (AAAA-MM-DD)
   BLOCKED_DATES: [],   // dias fechados mesmo sendo de atendimento (feriados etc.)
@@ -702,7 +703,9 @@ function firstDay(){
 function dayDisabled(d){
   const t = today0();
   if (d < firstDay() || d > addDays(t, agenda.maxAhead)) return true;
-  if (!agenda.workDays.includes(d.getDay())) return true;
+  const extra = CONFIG.EXTRA_DAYS;
+  const dias = extra && iso(d) <= extra.until ? extra.days : agenda.workDays;
+  if (!dias.includes(d.getDay())) return true;
   return agenda.unavailable.has(iso(d));
 }
 
