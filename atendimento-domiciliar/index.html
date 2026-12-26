@@ -406,6 +406,7 @@ const CONFIG = {
   EXTRA_DAYS: { until: "2027-01-18", days: [1,2,3,4,5,6] },   // até essa data (inclusive), valem estes dias (férias da PUC)
   MIN_DAYS_AHEAD: 1,           // antecedência mínima (dias)
   START_DATE: "2027-01-04",    // primeiro dia que pode ser escolhido (AAAA-MM-DD)
+  OPEN_DATES: ["2026-12-26"],  // dias avulsos liberados até a própria data, mesmo fora das regras (ex.: registrar visita feita hoje)
   BLOCKED_DATES: [],   // dias fechados mesmo sendo de atendimento (feriados etc.)
   MAX_DAYS_AHEAD: 60,          // até quantos dias à frente pode agendar
   PHOTO_MAX_PX: 1280           // a foto é reduzida antes do envio
@@ -718,7 +719,11 @@ function firstDay(){
   return s > a ? s : a;
 }
 
+// Dias avulsos (OPEN_DATES) que ainda não passaram.
+const openDates = () => (CONFIG.OPEN_DATES || []).filter(s => s >= iso(today0())).sort();
+
 function dayDisabled(d){
+  if (openDates().includes(iso(d))) return false;
   const t = today0();
   if (d < firstDay() || d > addDays(t, agenda.maxAhead)) return true;
   const extra = CONFIG.EXTRA_DAYS;
@@ -741,7 +746,9 @@ function buildPicker(wrap){
   function render(){
     const y = view.getFullYear(), m = view.getMonth();
     const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
-    const minMonth = new Date(firstDay()); minMonth.setDate(1);
+    const avulso = openDates()[0];
+    const minMonth = avulso && avulso < iso(firstDay()) ? new Date(avulso + "T00:00:00") : new Date(firstDay());
+    minMonth.setDate(1);
     const maxMonth = new Date(addDays(today0(), agenda.maxAhead)); maxMonth.setDate(1);
     const other = key === "data1" ? selected.data2 : selected.data1;
     let html = `<div class="cal-head">
@@ -783,7 +790,8 @@ function buildPicker(wrap){
   wrap.refresh = () => { if (cal.classList.contains("open")) render(); };
 }
 $$(".date-wrap").forEach(buildPicker);
-document.addEventListener("click", e => { if (!e.target.closest(".date-wrap")) $$(".cal.open").forEach(c => c.classList.remove("open")); });
+// composedPath: ao trocar de mês o botão clicado já saiu da página, e closest() não acharia o calendário.
+document.addEventListener("click", e => { if (!e.composedPath().some(n => n.classList?.contains("date-wrap"))) $$(".cal.open").forEach(c => c.classList.remove("open")); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".cal.open").forEach(c => c.classList.remove("open")); });
 
 async function carregarAgenda(){
